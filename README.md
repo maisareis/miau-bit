@@ -76,3 +76,5 @@ Depois de recuperar conquistas, reabra as aventuras que estavam em outra aba. O 
 O Labirinto dos Anúncios e O Teatro do Tico aparecem na página inicial e em Aventuras, com três fases cada. Podem ser abertos diretamente em `novos-jogos/labirinto.html` e `novos-jogos/teatro.html`. As propagandas do labirinto são simulações, sem links externos, downloads ou formulários.
 
 O progresso destes jogos usa `miau-bit-labirinto-anuncios-v1` e `miau-bit-teatro-tico-v1` e entra na cópia de conquistas. A coleção de quinze estrelas, suas fases e os desbloqueios anteriores continuam preservados.
+
+No Teatro do Tico, o comando Dizer olá toca uma fala robótica em português brasileiro, incluída no próprio jogo para funcionar offline. O botão Voz do Tico permite ligar ou desligar o som; a sequência espera a fala terminar antes de continuar.

@@ -18,8 +18,8 @@ const motionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 function toast(message) { $('#toast').textContent = message; $('#toast').classList.add('show'); setTimeout(() => $('#toast').classList.remove('show'), 3200); }
 function updateProgress() {
-  const n = collectedStars();
-  $('#progress-count').textContent = Math.min(15,unlockStars()) + '/15';
+  const n = displayUnlockStars();
+  $('#progress-count').textContent = n + '/15';
   $('.pocket').setAttribute('aria-label','Minhas descobertas: ' + n + ' de 15 estrelas');
   $('.pocket').classList.toggle('journey-done', unlockStars() >= 15);
 }
@@ -84,7 +84,7 @@ const brincadeiraEpisode = {
 const nicoEpisode = {
   title: 'Nico e o Jogador Misterioso',
   series: 'GUARDIÕES DO MUNDO DIGITAL · JOGOS ONLINE',
-  duration: '3 min e 25 s',
+  duration: '3 min e 25 s', isNew: true,
   url: 'https://youtu.be/q0HkjPpdj0U',
   image: 'assets/episodio-nico.jpg',
   alt: 'Nico, Miau, Bit e Luma investigam uma mensagem no tablet.',

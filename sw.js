@@ -1,7 +1,8 @@
 'use strict';
 const CACHE_PREFIX = 'miau-bit-pwa-';
-const CACHE_NAME = 'miau-bit-pwa-escolhas-missoes-jogos-20261128-v8';
+const CACHE_NAME = 'miau-bit-pwa-escolhas-missoes-jogos-voz-20261128-v11';
 const APP_FILES = [
+  "novos-jogos/tico-ola-turma.mp3",
   "novos-jogos/comum.js",
   "novos-jogos/jogos.css",
   "novos-jogos/labirinto.html",
