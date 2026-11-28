@@ -1,0 +1,67 @@
+/* Novidades no mesmo quintal: escolha, histórias e pequenas missões. */
+.hero-actions { flex-wrap: wrap; }
+.hero-actions .button { min-height: 52px; white-space: nowrap; }
+.hero-meet { display: inline-block; width: fit-content; margin-top: 18px; }
+.episode-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.episode-filter { border: 1px solid #c6d4c7; border-radius: 999px; background: #fffdf7; color: #243e36; padding: 12px 19px; min-height: 48px; font: inherit; font-size: 1rem; font-weight: 800; cursor: pointer; }
+.episode-filter[aria-pressed="true"] { color: #fffdf7; background: #146654; border-color: #146654; }
+.episode-filter:hover { border-color: #146654; box-shadow: 0 2px 0 #14665425; }
+.episode-filter-count { color: #4d655c; margin-top: 16px; font-size: 1rem; }
+#episode-list { display: grid; gap: 28px; }
+.episode-new { position: absolute; top: 14px; left: 14px; padding: 7px 13px; border-radius: 999px; font-size: .875rem; font-weight: 900; color: #243e36; background: #ffe3a2; box-shadow: 0 2px 7px #243e3620; }
+.portal-mission { display: grid; grid-template-columns: .7fr 1.8fr; align-items: center; gap: 40px; margin: 36px 0 50px; padding: 34px; border-radius: 28px; border: 1px solid #c3d8c9; background: #edf4e6; }
+.mission-picture { align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #dbeadd; border-radius: 22px; padding: 20px; }
+.mission-picture svg { display: block; width: 100%; max-width: 245px; height: auto; }
+.mission-picture > span { color: #315a50; font-size: .875rem; font-weight: 800; text-align: center; }
+.mission-copy h2 { font-size: clamp(1.65rem, 2.8vw, 2.25rem); line-height: 1.15; margin: 12px 0 20px; }
+.mission-copy > .eyebrow { line-height: 1.7; }
+.mission-question { margin: 0; padding: 0; border: 0; min-width: 0; }
+.mission-question legend { margin-bottom: 15px; padding: 0; font-size: 1.125rem; line-height: 1.55; font-weight: 700; }
+.mission-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mission-option { text-align: left; padding: 16px 18px; font: inherit; font-size: 1rem; font-weight: 700; line-height: 1.5; color: #243e36; background: #fffdf7; border: 2px solid #b8cbbd; border-radius: 16px; cursor: pointer; min-height: 60px; }
+.mission-option:hover:not(:disabled) { border-color: #146654; background: #f8fcf4; }
+.mission-option.is-chosen { border-color: #146654; box-shadow: 0 0 0 1px #146654; }
+.mission-option:disabled { cursor: default; opacity: 1; }
+.mission-feedback { font-size: 1rem; line-height: 1.6; margin: 17px 0 12px; color: #52665a; }
+.mission-feedback.mission-success { color: #1b5b43; font-weight: 700; }
+.mission-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 16px 0; }
+.mission-links[hidden] { display: none; }
+.mission-next { min-height: 44px; font-size: 1rem; }
+.progress-transfer { margin: 26px 0; border: 1px solid #c6d7c8; background: #f0f5e8; border-radius: 20px; padding: 23px; }
+.progress-transfer h3 { font-size: 1.35rem; line-height: 1.3; margin: 0 0 12px; }
+.progress-transfer p { font-size: 1rem; line-height: 1.65; }
+.progress-transfer-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.progress-transfer-actions .button { min-height: 48px; font-size: 1rem; }
+.progress-import-review { padding-top: 15px; margin-top: 16px; border-top: 1px solid #c6d7c8; }
+.progress-import-review[hidden] { display: none; }
+.progress-transfer-status { min-height: 1.5em; color: #315a50; }
+.episode-filter:focus-visible, .mission-option:focus-visible, .mission-next:focus-visible, .progress-transfer button:focus-visible, .hero-actions a:focus-visible { outline: 3px solid #7856a0; outline-offset: 4px; }
+@media (max-width: 800px) {
+  .portal-mission { grid-template-columns: 1fr; gap: 24px; padding: 26px; }
+  .mission-picture { flex-direction: row; gap: 20px; padding: 12px 18px; justify-content: flex-start; }
+  .mission-picture svg { width: 100px; }
+}
+@media (max-width: 540px) {
+  .portal-mission { margin: 26px 0 36px; padding: 20px; border-radius: 22px; gap: 20px; }
+  .mission-picture svg { width: 75px; }
+  .mission-choices { grid-template-columns: 1fr; }
+  .episode-filters { flex-direction: column; }
+  .episode-filter { width: 100%; text-align: left; }
+  .hero-actions > .button { width: 100%; justify-content: center; }
+  .mission-links { align-items: stretch; flex-direction: column; }
+  .progress-transfer { padding: 18px; }
+  .progress-transfer-actions { flex-direction: column; align-items: stretch; }
+  .progress-transfer-actions .button { justify-content: center; width: 100%; }
+}
+.new-game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.new-game-art{height:210px;position:relative;display:flex;align-items:center;justify-content:center;gap:40px;margin:12px;border-radius:14px;overflow:hidden}
+.new-game-art img{height:190px;width:auto;position:relative;z-index:1;transition:transform .25s}
+.new-game-card:hover .new-game-art img{transform:translateY(-4px)}
+.new-game-art-labirinto{background:#dcece1;background-image:linear-gradient(90deg,#b6d3b8 2px,transparent 2px),linear-gradient(#b6d3b8 2px,transparent 2px);background-size:44px 44px}
+.new-game-art-teatro{background:#e8dff1;border-left:28px solid #c2a5ce;border-right:28px solid #c2a5ce}
+.new-game-badge{position:absolute;top:10px;right:10px;font-size:.75rem;font-weight:700;background:#fffdf7;border-radius:24px;padding:3px 10px;z-index:2;color:#176958}
+.new-game-prop{font-size:3rem;color:#7b68a0}.new-game-art-labirinto .new-game-prop{color:#497e65}
+.new-game-card .card-label{display:flex;justify-content:space-between;gap:14px}.new-game-card .card-label span:last-child{white-space:nowrap}
+.new-game-card .card-content p{min-height:0}.new-games-section{margin-top:48px;margin-bottom:60px}
+@media(max-width:650px){.new-game-grid{grid-template-columns:1fr}.new-game-art{height:190px;gap:28px}.new-game-art img{height:176px}.new-game-prop{font-size:2.3rem}}
+@media(prefers-reduced-motion:reduce){.new-game-art img{transition:none}}

@@ -55,3 +55,24 @@ A seção Episódios reúne os nove vídeos publicados, com miniaturas locais e 
 Publique na mesma pasta e domínio, substituindo os arquivos e mantendo a estrutura das pastas. Esta atualização mantém os identificadores dos jogos e as chaves de armazenamento existentes: estrelas, fases e progresso continuam salvos no mesmo navegador e aparelho. Abra com internet para receber a nova versão.
 
 A página inicial destaca Nico e o Jogador Misterioso e Tico, o Robô que Guardava Tudo. Na página A turma, os dois aparecem em Amigos do quintal, depois de Miau, Bit e Luma, com apresentações e links para seus episódios.
+
+
+## Prévia das melhorias do portal
+
+Esta cópia foi preparada para avaliação antes da publicação.
+
+- A entrada tem os botões “Quero jogar” e “Quero assistir”.
+- Os episódios podem ser escolhidos por série. O Jogo Curioso Demais e Tico e o Caminho Embaralhado aparecem com a indicação “Novo” e miniaturas locais.
+- A Missão do Quintal apresenta escolhas de faz de conta com Luma, Nico e Tico, explicações e uma aventura relacionada. A missão é independente das estrelas dos jogos.
+- Em “Para quem cuida”, “Guardar uma cópia” baixa um arquivo de conquistas. “Recuperar conquistas” permite conferir o arquivo antes de juntar seus avanços aos deste aparelho.
+
+A recuperação mantém a união das estrelas, o maior avanço de cada fase e mundo e as pistas concluídas da corrida. Ela inclui a Grande Aventura e o Coração das Dimensões. Os arquivos são lidos e escritos neste aparelho; não são enviados a um servidor. O contador de visitas não faz parte da cópia.
+
+Depois de recuperar conquistas, reabra as aventuras que estavam em outra aba. O progresso pertence ao navegador e endereço usados: uma prévia tem seu próprio armazenamento. A publicação no endereço habitual mantém o armazenamento já existente.
+
+
+## Dois jogos novos nesta prévia
+
+O Labirinto dos Anúncios e O Teatro do Tico aparecem na página inicial e em Aventuras, com três fases cada. Podem ser abertos diretamente em `novos-jogos/labirinto.html` e `novos-jogos/teatro.html`. As propagandas do labirinto são simulações, sem links externos, downloads ou formulários.
+
+O progresso destes jogos usa `miau-bit-labirinto-anuncios-v1` e `miau-bit-teatro-tico-v1` e entra na cópia de conquistas. A coleção de quinze estrelas, suas fases e os desbloqueios anteriores continuam preservados.

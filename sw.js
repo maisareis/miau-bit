@@ -1,7 +1,22 @@
 'use strict';
 const CACHE_PREFIX = 'miau-bit-pwa-';
-const CACHE_NAME = 'miau-bit-pwa-retorno-portal-20261127-v5';
+const CACHE_NAME = 'miau-bit-pwa-escolhas-missoes-jogos-20261128-v8';
 const APP_FILES = [
+  "novos-jogos/comum.js",
+  "novos-jogos/jogos.css",
+  "novos-jogos/labirinto.html",
+  "novos-jogos/labirinto.js",
+  "novos-jogos/modelos.js",
+  "novos-jogos/nico.svg",
+  "novos-jogos/teatro.html",
+  "novos-jogos/teatro.js",
+  "novos-jogos/tico.svg",
+
+  "progress-backup.js",
+  "portal-missions.js",
+  "portal-improvements.css",
+  "assets/episodio-jogo-curioso.jpg",
+  "assets/episodio-caminho-embaralhado.jpg",
   "assets/episodio-nico.jpg",
   "assets/episodio-tico.jpg",
   "assets/episodio-portinha.jpg",

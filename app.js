@@ -136,7 +136,25 @@ const presenteEpisode = {
   gameURL: '#aventura/safety',
   gameLabel: 'Brincar de cuidar do quintal'
 };
-const episodes = [nicoEpisode, ticoEpisode, portinhaEpisode, senhaEpisode, brincadeiraEpisode, guardianEpisode, lumaEpisode, presenteEpisode, firstEpisode];
+const curiousEpisode = {
+  title: 'O Jogo Curioso Demais',
+  series: 'GUARDIÕES DO MUNDO DIGITAL · PERMISSÕES E PRIVACIDADE',
+  duration: 'Cerca de 1 min', isNew: true,
+  url: 'https://youtu.be/izf3g7Fpibw', image: 'assets/episodio-jogo-curioso.jpg',
+  alt: 'Luma e Bit descobrem um jogo de foguete no tablet da oficina.',
+  description: 'Luma e Bit querem montar um foguete, mas o jogo pede a localização! Com a ajuda da mãe da Luma, a turma faz uma pausa para entender a permissão antes de aceitar.',
+  gameURL: '#aventura/safety', gameLabel: 'Brincar de cuidar das informações'
+};
+const scrambledPathEpisode = {
+  title: 'Tico e o Caminho Embaralhado',
+  series: 'PEQUENOS PROGRAMADORES · ORDEM DOS COMANDOS',
+  duration: 'Cerca de 1 min', isNew: true,
+  url: 'https://youtu.be/m3-jZe6L-ww', image: 'assets/episodio-caminho-embaralhado.jpg',
+  alt: 'Miau e Tico testam um caminho para levar uma bolinha até o cesto.',
+  description: 'Miau tem uma missão para Tico: levar uma bolinha até o cesto. Mas os comandos se embaralham, e o robozinho encontra uma caixa! Uma aventura sobre testar, corrigir e tentar de novo.',
+  gameURL: '#aventura/scratch', gameLabel: 'Brincar com a ordem dos comandos'
+};
+const episodes = [curiousEpisode, scrambledPathEpisode, nicoEpisode, ticoEpisode, portinhaEpisode, senhaEpisode, brincadeiraEpisode, guardianEpisode, lumaEpisode, presenteEpisode, firstEpisode];
 function lumaSVG() {
   return `<svg viewBox="0 0 180 210" aria-hidden="true"><path d="M137 156q40-3 20-39" fill="none" stroke="#a7a8b2" stroke-width="17" stroke-linecap="round"/><path d="M147 126l8 8m0 10 7 5" stroke="#858695" stroke-width="5" stroke-linecap="round"/><rect x="43" y="121" width="94" height="65" rx="20" fill="#e6b64e"/><path d="M52 148l-19 19m94-19 19 19" stroke="#a7a8b2" stroke-width="15" stroke-linecap="round"/><circle cx="30" cy="169" r="9" fill="#f9f5eb"/><circle cx="149" cy="169" r="9" fill="#f9f5eb"/><path d="M58 183v16m63-16v16" stroke="#a7a8b2" stroke-width="18" stroke-linecap="round"/><path d="M47 200h24m39 0h25" stroke="#9180b4" stroke-width="13" stroke-linecap="round"/><path d="M54 133q35-19 72 0l8 37H46z" fill="#fff3dc"/><path d="M61 130v22h56v-22m-62 19h69v36H55z" fill="#a694c3"/><path d="M60 137v15m59-15v15" stroke="#8572a4" stroke-width="6"/><circle cx="61" cy="152" r="4" fill="#f5cf65"/><circle cx="118" cy="152" r="4" fill="#f5cf65"/><path d="M30 68 28 15l43 27m39-2 42-25-5 56" fill="#a7a8b2"/><path d="M40 49 38 30l18 16m70 0 16-16-2 22" fill="#eab9ba"/><ellipse cx="89" cy="84" rx="68" ry="59" fill="#b9bac3"/><path d="M72 30 83 17l5 16 13-13 1 17" fill="#b9bac3"/><path d="m76 43 7 12m15-12-6 12M26 85l12 4m102 0 12-4" stroke="#8d8e9d" stroke-width="5" stroke-linecap="round"/><ellipse cx="89" cy="111" rx="36" ry="25" fill="#f9f5eb"/><ellipse cx="59" cy="82" rx="9" ry="12" fill="#477b5c"/><ellipse cx="118" cy="82" rx="9" ry="12" fill="#477b5c"/><ellipse cx="59" cy="83" rx="4" ry="8" fill="#253e36"/><ellipse cx="118" cy="83" rx="4" ry="8" fill="#253e36"/><circle cx="56" cy="78" r="3" fill="#fff"/><circle cx="115" cy="78" r="3" fill="#fff"/><path d="M81 100h16l-8 8" fill="#cf8e98"/><path d="M76 113q13 16 26 0" fill="none" stroke="#6d535c" stroke-width="3" stroke-linecap="round"/><path d="M47 104l-19-4m18 12-19 3m105-11 18-4m-18 12 19 3" stroke="#8d8e9d" stroke-width="2" stroke-linecap="round"/></svg>`;
 }
@@ -169,6 +187,7 @@ function episodeCard(episode) {
   return `<article class="episode-card">
     <a class="episode-cover-link" href="${episode.url}" target="_blank" rel="noopener noreferrer" data-watch-video aria-label="Assistir a ${episode.title} no YouTube, em outra aba">
       <img src="${episode.image}" alt="${episode.alt}" width="960" height="540" loading="lazy"${episode.fallbackImage ? ` onerror="this.onerror=null;this.src='${episode.fallbackImage}'"` : ''}>
+      ${episode.isNew ? '<span class="episode-new">Novo</span>' : ''}
       <span class="episode-play-badge" aria-hidden="true">▶</span>
     </a>
     <div class="episode-card-copy">
@@ -185,7 +204,16 @@ function episodeCard(episode) {
   </article>`;
 }
 function episodePage() {
-  main.innerHTML = `<section class="page-heading episode-heading"><span class="eyebrow">PEQUENAS AVENTURAS, GRANDES DESCOBERTAS</span><h1>Histórias esperam por você!</h1><p>Miau, Bit e Luma também vivem aventuras em vídeo. Prepare a curiosidade e venha assistir!</p></section><section class="episode-library">${episodes.map(episodeCard).join('')}<div class="episode-after"><span aria-hidden="true">✦</span><div><h2>Agora é a sua vez de descobrir!</h2><p>Escolha uma aventura para brincar com as ideias das histórias.</p></div><a class="button secondary" href="#aventuras">Escolher uma aventura <span aria-hidden="true">↗</span></a></div></section>`;
+  const filters = [['todas','Todas as histórias'],['guardioes','Guardiões do Mundo Digital'],['programadores','Pequenos Programadores']];
+  main.innerHTML = `<section class="page-heading episode-heading"><span class="eyebrow">PEQUENAS AVENTURAS, GRANDES DESCOBERTAS</span><h1>Histórias esperam por você!</h1><p>Escolha uma série e venha descobrir com a turma.</p><div class="episode-filters" role="group" aria-label="Escolher uma série">${filters.map(([id,label]) => `<button class="episode-filter" type="button" data-episode-series="${id}" aria-pressed="${id === 'todas'}">${label}</button>`).join('')}</div><p class="episode-filter-count" id="episode-filter-count" role="status" aria-live="polite">${episodes.length} histórias para descobrir.</p></section><section class="episode-library"><div id="episode-list">${episodes.map(episodeCard).join('')}</div><div class="episode-after"><span aria-hidden="true">✦</span><div><h2>Agora é a sua vez de descobrir!</h2><p>Escolha uma aventura para brincar com as ideias das histórias.</p></div><a class="button secondary" href="#aventuras">Escolher uma aventura</a></div></section>`;
+  $$('[data-episode-series]').forEach(button => button.addEventListener('click', () => {
+    const series = button.dataset.episodeSeries;
+    const selected = episodes.filter(episode => series === 'todas' || (series === 'guardioes' ? episode.series.startsWith('GUARDIÕES') : episode.series.startsWith('PEQUENOS')));
+    $$('[data-episode-series]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    $('#episode-list').innerHTML = selected.map(episodeCard).join('');
+    $('#episode-filter-count').textContent = selected.length + (selected.length === 1 ? ' história para descobrir.' : ' histórias para descobrir.');
+    bindEpisodeLinks();
+  }));
 }
 
 function bindEpisodeLinks() {
@@ -198,7 +226,7 @@ function bindEpisodeLinks() {
 }
 
 function home() {
-  main.innerHTML = `<section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="little-star" aria-hidden="true">✦</span> UM MUNDO DE IDEIAS ESPERA POR VOCÊ</div><h1>Brincar, inventar<br>e <em>descobrir.</em></h1><p>No quintal de Miau e Bit, uma pequena ideia pode virar uma grande aventura. Vamos nessa?</p><div class="hero-actions"><a class="button primary" href="#aventura/scratch">Começar a aventura <span aria-hidden="true">↗</span></a><a class="text-link" href="#turma">Conhecer a turma</a></div><div class="hero-foot"><span>✦ Para pequenos curiosos de 6 anos ou mais</span><span>No seu ritmo</span></div></div><div class="hero-picture"><img class="hero-art" src="assets/quintal.webp" alt="Miau, um gatinho laranja inventor, segura uma estrela brilhante ao lado de Bit, seu amigo robozinho verde, no quintal de uma oficina." width="768" height="512" fetchpriority="high"><span class="picture-star" aria-hidden="true">✦</span><span class="handwritten">Uma ideia. Dois amigos. Mil possibilidades!</span><span class="picture-orbit" aria-hidden="true">imaginar<br>é só o<br>começo ↗</span></div></section><section class="welcome-strip"><span class="line"></span><span class="flower" aria-hidden="true">✳</span> Aqui a gente aprende fazendo… e se diverte descobrindo! <span class="flower" aria-hidden="true">✳</span><span class="line"></span></section>${featuredNicoEpisode()}${featuredTicoEpisode()}<section class="adventure-section"><div class="section-heading"><div><div class="eyebrow">ESCOLHA UMA HISTÓRIA. LEVE SUA CURIOSIDADE.</div><h2>Qual vai ser a aventura de hoje?</h2><p>Cada descoberta começa com um “e se…?”</p></div><a class="text-link" href="#aventuras">Explorar o quintal ↗</a></div><div class="adventure-grid">${adventures.slice(0,4).map(card).join('')}</div></section><section class="adventure-section aw-new-section"><div class="section-heading"><div><div class="eyebrow">MAIS JEITOS DE CUIDAR DO NOSSO MUNDO DIGITAL</div><h2>Pequenas atitudes, grandes cuidados.</h2><p>Cinco histórias para cuidar da turma e descobrir novas pistas.</p></div></div><div class="adventure-grid">${awarenessAdventures.map(card).join('')}</div></section><aside class="story-teaser"><span class="teaser-doodle" aria-hidden="true">✧</span><div><h2>O melhor ingrediente? A sua imaginação.</h2><p>Miau tem muitas ideias. Bit adora experimentar. Luma traz novas perguntas. E você é a peça que faltava nessa turma!</p></div><a class="button yellow" href="#turma">Conhecer nossa turma <span aria-hidden="true">↗</span></a></aside>`;
+  main.innerHTML = `<section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="little-star" aria-hidden="true">✦</span> UM MUNDO DE IDEIAS ESPERA POR VOCÊ</div><h1>Brincar, inventar<br>e <em>descobrir.</em></h1><p>No quintal de Miau e Bit, uma pequena ideia pode virar uma grande aventura. Vamos nessa?</p><div class="hero-actions"><a class="button primary" href="#aventuras">Quero jogar</a><a class="button secondary" href="#episodios">Quero assistir</a></div><a class="text-link hero-meet" href="#turma">Conhecer a turma</a><div class="hero-foot"><span>✦ Para pequenos curiosos de 6 anos ou mais</span><span>No seu ritmo</span></div></div><div class="hero-picture"><img class="hero-art" src="assets/quintal.webp" alt="Miau, um gatinho laranja inventor, segura uma estrela brilhante ao lado de Bit, seu amigo robozinho verde, no quintal de uma oficina." width="768" height="512" fetchpriority="high"><span class="picture-star" aria-hidden="true">✦</span><span class="handwritten">Uma ideia. Dois amigos. Mil possibilidades!</span><span class="picture-orbit" aria-hidden="true">imaginar<br>é só o<br>começo ↗</span></div></section><section class="welcome-strip"><span class="line"></span><span class="flower" aria-hidden="true">✳</span> Aqui a gente aprende fazendo… e se diverte descobrindo! <span class="flower" aria-hidden="true">✳</span><span class="line"></span></section>${featuredNicoEpisode()}${featuredTicoEpisode()}<section class="adventure-section"><div class="section-heading"><div><div class="eyebrow">ESCOLHA UMA HISTÓRIA. LEVE SUA CURIOSIDADE.</div><h2>Qual vai ser a aventura de hoje?</h2><p>Cada descoberta começa com um “e se…?”</p></div><a class="text-link" href="#aventuras">Explorar o quintal ↗</a></div><div class="adventure-grid">${adventures.slice(0,4).map(card).join('')}</div></section><section class="adventure-section aw-new-section"><div class="section-heading"><div><div class="eyebrow">MAIS JEITOS DE CUIDAR DO NOSSO MUNDO DIGITAL</div><h2>Pequenas atitudes, grandes cuidados.</h2><p>Cinco histórias para cuidar da turma e descobrir novas pistas.</p></div></div><div class="adventure-grid">${awarenessAdventures.map(card).join('')}</div></section><aside class="story-teaser"><span class="teaser-doodle" aria-hidden="true">✧</span><div><h2>O melhor ingrediente? A sua imaginação.</h2><p>Miau tem muitas ideias. Bit adora experimentar. Luma traz novas perguntas. E você é a peça que faltava nessa turma!</p></div><a class="button yellow" href="#turma">Conhecer nossa turma <span aria-hidden="true">↗</span></a></aside>`;
 }
 function ticoSVG() {
   return `<svg class="friend-art" viewBox="0 0 180 210" role="img" aria-label="Tico, robozinho branco e amarelo com dois olhos azuis e duas esteiras"><ellipse cx="90" cy="199" rx="65" ry="8" fill="#dbeade"/><path d="M90 36l5-16" stroke="#6c8179" stroke-width="5" stroke-linecap="round"/><circle cx="98" cy="15" r="9" fill="#6bcdd0"/><circle cx="98" cy="15" r="4" fill="#fff5da"/><path d="M49 119l-20 19m100-18 20-18" stroke="#6c8179" stroke-width="11" stroke-linecap="round"/><circle cx="27" cy="140" r="11" fill="#e9ba55"/><circle cx="151" cy="98" r="11" fill="#e9ba55"/><rect x="43" y="99" width="94" height="64" rx="22" fill="#fff5da" stroke="#6c8179" stroke-width="3"/><rect x="66" y="111" width="48" height="37" rx="11" fill="#6bc1b9"/><circle cx="90" cy="136" r="8" fill="#f1ca69"/><circle cx="76" cy="122" r="4" fill="#f1ca69"/><circle cx="88" cy="119" r="4" fill="#f1ca69"/><circle cx="101" cy="122" r="4" fill="#f1ca69"/><rect x="34" y="153" width="35" height="43" rx="15" fill="#344b46"/><rect x="111" y="153" width="35" height="43" rx="15" fill="#344b46"/><path d="M39 161h9m-10 26h10m79-26h12m-12 26h12" stroke="#6c8179" stroke-width="3" stroke-linecap="round"/><circle cx="54" cy="175" r="11" fill="#e9ba55"/><circle cx="126" cy="175" r="11" fill="#e9ba55"/><circle cx="54" cy="175" r="4" fill="#fff5da"/><circle cx="126" cy="175" r="4" fill="#fff5da"/><path d="M72 163h36" stroke="#e9ba55" stroke-width="11"/><circle cx="30" cy="70" r="12" fill="#e9ba55"/><circle cx="150" cy="70" r="12" fill="#e9ba55"/><rect x="36" y="35" width="108" height="73" rx="26" fill="#fff5da" stroke="#6c8179" stroke-width="3"/><path d="M66 36h48" stroke="#e9ba55" stroke-width="7" stroke-linecap="round"/><rect x="47" y="47" width="86" height="49" rx="17" fill="#243e36"/><ellipse cx="68" cy="67" rx="8" ry="10" fill="#73d8d8"/><ellipse cx="112" cy="67" rx="8" ry="10" fill="#73d8d8"/><path d="M79 83q11 10 22 0" fill="none" stroke="#73d8d8" stroke-width="3" stroke-linecap="round"/></svg>`;
@@ -243,6 +271,14 @@ function novaAventuraArt(id) {
   const drawings = {farol: farol, circuito: circuito, travessia: luma};
   return '<svg class="art-svg" viewBox="0 0 250 160" aria-hidden="true">' + drawings[id] + '</svg>';
 }
+function novosJogosSection() {
+  const games = [
+    {id:'labirinto',name:'O Labirinto dos Anúncios',series:'GUARDIÕES DO MUNDO DIGITAL',text:'Ajude Nico a buscar peças para o foguete e descubra o que fazer quando uma propaganda aparece.',friend:'nico',label:'Jogar com Nico'},
+    {id:'teatro',name:'O Teatro do Tico',series:'PEQUENOS PROGRAMADORES',text:'Escolha os comandos, acenda o palco e crie uma apresentação com o robozinho do Miau.',friend:'tico',label:'Criar uma cena'}
+  ];
+  return `<section class="adventure-section new-games-section" aria-labelledby="new-games-title"><div class="section-heading"><div><span class="eyebrow">NICO E TICO TÊM UMA MISSÃO PARA VOCÊ</span><h2 id="new-games-title">Dois jogos novos no quintal!</h2><p>Três fases em cada aventura. Vamos experimentar?</p></div></div><div class="new-game-grid">${games.map(game=>`<a class="adventure-card new-game-card" href="novos-jogos/${game.id}.html"><div class="new-game-art new-game-art-${game.id}" aria-hidden="true"><span class="new-game-badge">Novo jogo</span><span class="new-game-prop">${game.id==='labirinto'?'✦':'✧'}</span><img src="novos-jogos/${game.friend}.svg" alt="" width="180" height="210" loading="lazy"><span class="new-game-prop">${game.id==='labirinto'?'⚙':'♫'}</span></div><div class="card-content"><div class="card-label"><span>${game.series}</span><span>3 fases</span></div><h3>${game.name}</h3><p>${game.text}</p><div class="card-cta">${game.label}<span aria-hidden="true">✦</span></div></div></a>`).join('')}</div></section>`;
+}
+
 function novasAventurasSection() {
   const jogos = [
     {id:'farol',titulo:'O Farol das Nuvens',desc:'Salte entre plataformas, encontre estrelas e acenda o farol mágico.',link:'novas-aventuras/farol-das-nuvens/index.html',categoria:'AVENTURA'},
@@ -268,6 +304,8 @@ function route() {
   else if (a) ({scratch:scratchGame,python:pythonGame,sql:sqlGame,safety:safetyGame,...awarenessGames,...bonusGames})[a.id](a);
   else { home(); decorateJourneyHome(); }
   if (hash === 'inicio' || hash === 'aventuras') {
+    const anchor = main.querySelector(hash === 'inicio' ? '.welcome-strip' : '.page-heading');
+    if (anchor) anchor.insertAdjacentHTML('afterend', novosJogosSection());
     main.insertAdjacentHTML('beforeend', novasAventurasSection());
   }
   const titles = {episodios:'Histórias para assistir',inicio:'O quintal das ideias',turma:'Conheça a turma',aventuras:'Escolha sua aventura',conquistas:'Minhas descobertas',novidades:'As surpresas da Luma'};
@@ -281,4 +319,20 @@ $('#grownups-episodes').onclick=()=>$('#grownups-dialog').close();
 $('.close-dialog').onclick=()=>$('#grownups-dialog').close();
 $('#grownups-dialog').addEventListener('click',e=>{if(e.target===$('#grownups-dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
 $('.skip').onclick=e=>{e.preventDefault();main.focus({preventScroll:true});main.scrollIntoView({behavior:'instant'});};
+let progressRefreshPending = false;
+window.addEventListener('miau:progress-imported', () => {
+  try {
+    const savedStars = JSON.parse(localStorage.getItem('miau-bit-stars-v1') || '[]');
+    discovered = new Set(savedStars.filter(id => adventures.some(item => item.id === id)));
+    phaseProgress = JSON.parse(localStorage.getItem(PHASE_KEY) || '{}');
+    const legacy = Number(localStorage.getItem('miau-bit-journey-party-v1')) || 0;
+    legacyGuardian = legacy >= 2;
+    partySeen = Number(localStorage.getItem(PARTY_KEY)) || (legacy ? 1 : 0);
+    updateProgress();
+    if ($('#grownups-dialog').open) progressRefreshPending = true; else route();
+  } catch (_) { toast('As conquistas foram guardadas. Abra o portal novamente para ver a coleção.'); }
+});
+$('#grownups-dialog').addEventListener('close', () => {
+  if (progressRefreshPending) { progressRefreshPending = false; route(); }
+});
 window.addEventListener('hashchange',route);route();
