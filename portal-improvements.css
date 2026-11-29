@@ -8,7 +8,6 @@
 .episode-filter:hover { border-color: #146654; box-shadow: 0 2px 0 #14665425; }
 .episode-filter-count { color: #4d655c; margin-top: 16px; font-size: 1rem; }
 #episode-list { display: grid; gap: 28px; }
-.episode-new { position: absolute; top: 14px; left: 14px; padding: 7px 13px; border-radius: 999px; font-size: .875rem; font-weight: 900; color: #243e36; background: #ffe3a2; box-shadow: 0 2px 7px #243e3620; }
 .portal-mission { display: grid; grid-template-columns: .7fr 1.8fr; align-items: center; gap: 40px; margin: 36px 0 50px; padding: 34px; border-radius: 28px; border: 1px solid #c3d8c9; background: #edf4e6; }
 .mission-picture { align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #dbeadd; border-radius: 22px; padding: 20px; }
 .mission-picture svg { display: block; width: 100%; max-width: 245px; height: auto; }

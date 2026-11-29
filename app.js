@@ -84,7 +84,7 @@ const brincadeiraEpisode = {
 const nicoEpisode = {
   title: 'Nico e o Jogador Misterioso',
   series: 'GUARDIÕES DO MUNDO DIGITAL · JOGOS ONLINE',
-  duration: '3 min e 25 s', isNew: true,
+  duration: '3 min e 25 s',
   url: 'https://youtu.be/q0HkjPpdj0U',
   image: 'assets/episodio-nico.jpg',
   alt: 'Nico, Miau, Bit e Luma investigam uma mensagem no tablet.',
@@ -139,7 +139,7 @@ const presenteEpisode = {
 const curiousEpisode = {
   title: 'O Jogo Curioso Demais',
   series: 'GUARDIÕES DO MUNDO DIGITAL · PERMISSÕES E PRIVACIDADE',
-  duration: 'Cerca de 1 min', isNew: true,
+  duration: 'Cerca de 1 min',
   url: 'https://youtu.be/izf3g7Fpibw', image: 'assets/episodio-jogo-curioso.jpg',
   alt: 'Luma e Bit descobrem um jogo de foguete no tablet da oficina.',
   description: 'Luma e Bit querem montar um foguete, mas o jogo pede a localização! Com a ajuda da mãe da Luma, a turma faz uma pausa para entender a permissão antes de aceitar.',
@@ -148,13 +148,46 @@ const curiousEpisode = {
 const scrambledPathEpisode = {
   title: 'Tico e o Caminho Embaralhado',
   series: 'PEQUENOS PROGRAMADORES · ORDEM DOS COMANDOS',
-  duration: 'Cerca de 1 min', isNew: true,
+  duration: 'Cerca de 1 min',
   url: 'https://youtu.be/m3-jZe6L-ww', image: 'assets/episodio-caminho-embaralhado.jpg',
   alt: 'Miau e Tico testam um caminho para levar uma bolinha até o cesto.',
   description: 'Miau tem uma missão para Tico: levar uma bolinha até o cesto. Mas os comandos se embaralham, e o robozinho encontra uma caixa! Uma aventura sobre testar, corrigir e tentar de novo.',
   gameURL: '#aventura/scratch', gameLabel: 'Brincar com a ordem dos comandos'
 };
-const episodes = [curiousEpisode, scrambledPathEpisode, nicoEpisode, ticoEpisode, portinhaEpisode, senhaEpisode, brincadeiraEpisode, guardianEpisode, lumaEpisode, presenteEpisode, firstEpisode];
+const hackedBitEpisode = {
+  title: 'O Dia em que Bit Foi Hackeado',
+  series: 'GUARDIÕES DO MUNDO DIGITAL · PROGRAMAS E DOWNLOADS',
+  duration: '1 min e 29 s',
+  url: 'https://youtu.be/RFDIPP2kvpM',
+  image: 'assets/episodio-bit-hackeado.jpg',
+  alt: 'Miau e Luma acompanham uma adulta verificando o programa no tablet da oficina.',
+  description: 'Bit começa a agir de um jeito estranho depois de instalar um programa desconhecido! Com Miau, Luma e a mãe dela, ele descobre como pedir ajuda e conferir a origem dos programas.',
+  gameURL: '#aventura/permissoes',
+  gameLabel: 'Cuidar dos aplicativos'
+};
+const ticoButtonEpisode = {
+  title: 'Tico e o Botão Errado',
+  series: 'PEQUENOS PROGRAMADORES · TESTAR E CORRIGIR',
+  duration: '1 min e 21 s',
+  url: 'https://youtu.be/Q6h8UoMHe4A',
+  image: 'assets/episodio-tico-botao-errado.jpg',
+  alt: 'Miau e Luma acompanham Tico testando o controle de luzes e bolhas da festa.',
+  description: 'Era para acender a luz, mas apareceram bolhas! Miau, Luma e Tico testam um botão de cada vez para descobrir o erro no controle e preparar a festa.',
+  gameURL: 'novos-jogos/teatro.html',
+  gameLabel: 'Brincar no Teatro do Tico'
+};
+const biaEpisode = {
+  title: 'Bia e a Mensagem do Miau',
+  series: 'GUARDIÕES DO MUNDO DIGITAL · PERFIS E MENSAGENS',
+  duration: '1 min e 1 s',
+  url: 'https://youtu.be/_CC3TlMgnA0',
+  image: 'assets/episodio-bia.jpg',
+  alt: 'Bia, uma coelhinha de jardineira coral, mostra seu tablet a Miau e Bit na oficina.',
+  description: 'Bia recebe uma mensagem com a foto do Miau oferecendo um presente. Só que ele está bem ali e não mandou nada! A turma descobre que nomes e fotos podem ser copiados e que vale pedir ajuda antes de responder.',
+  gameURL: '#aventura/safety',
+  gameLabel: 'Brincar de cuidar das informações'
+};
+const episodes = [biaEpisode, ticoButtonEpisode, hackedBitEpisode, curiousEpisode, scrambledPathEpisode, nicoEpisode, ticoEpisode, portinhaEpisode, senhaEpisode, brincadeiraEpisode, guardianEpisode, lumaEpisode, presenteEpisode, firstEpisode];
 function lumaSVG() {
   return `<svg viewBox="0 0 180 210" aria-hidden="true"><path d="M137 156q40-3 20-39" fill="none" stroke="#a7a8b2" stroke-width="17" stroke-linecap="round"/><path d="M147 126l8 8m0 10 7 5" stroke="#858695" stroke-width="5" stroke-linecap="round"/><rect x="43" y="121" width="94" height="65" rx="20" fill="#e6b64e"/><path d="M52 148l-19 19m94-19 19 19" stroke="#a7a8b2" stroke-width="15" stroke-linecap="round"/><circle cx="30" cy="169" r="9" fill="#f9f5eb"/><circle cx="149" cy="169" r="9" fill="#f9f5eb"/><path d="M58 183v16m63-16v16" stroke="#a7a8b2" stroke-width="18" stroke-linecap="round"/><path d="M47 200h24m39 0h25" stroke="#9180b4" stroke-width="13" stroke-linecap="round"/><path d="M54 133q35-19 72 0l8 37H46z" fill="#fff3dc"/><path d="M61 130v22h56v-22m-62 19h69v36H55z" fill="#a694c3"/><path d="M60 137v15m59-15v15" stroke="#8572a4" stroke-width="6"/><circle cx="61" cy="152" r="4" fill="#f5cf65"/><circle cx="118" cy="152" r="4" fill="#f5cf65"/><path d="M30 68 28 15l43 27m39-2 42-25-5 56" fill="#a7a8b2"/><path d="M40 49 38 30l18 16m70 0 16-16-2 22" fill="#eab9ba"/><ellipse cx="89" cy="84" rx="68" ry="59" fill="#b9bac3"/><path d="M72 30 83 17l5 16 13-13 1 17" fill="#b9bac3"/><path d="m76 43 7 12m15-12-6 12M26 85l12 4m102 0 12-4" stroke="#8d8e9d" stroke-width="5" stroke-linecap="round"/><ellipse cx="89" cy="111" rx="36" ry="25" fill="#f9f5eb"/><ellipse cx="59" cy="82" rx="9" ry="12" fill="#477b5c"/><ellipse cx="118" cy="82" rx="9" ry="12" fill="#477b5c"/><ellipse cx="59" cy="83" rx="4" ry="8" fill="#253e36"/><ellipse cx="118" cy="83" rx="4" ry="8" fill="#253e36"/><circle cx="56" cy="78" r="3" fill="#fff"/><circle cx="115" cy="78" r="3" fill="#fff"/><path d="M81 100h16l-8 8" fill="#cf8e98"/><path d="M76 113q13 16 26 0" fill="none" stroke="#6d535c" stroke-width="3" stroke-linecap="round"/><path d="M47 104l-19-4m18 12-19 3m105-11 18-4m-18 12 19 3" stroke="#8d8e9d" stroke-width="2" stroke-linecap="round"/></svg>`;
 }
@@ -187,7 +220,6 @@ function episodeCard(episode) {
   return `<article class="episode-card">
     <a class="episode-cover-link" href="${episode.url}" target="_blank" rel="noopener noreferrer" data-watch-video aria-label="Assistir a ${episode.title} no YouTube, em outra aba">
       <img src="${episode.image}" alt="${episode.alt}" width="960" height="540" loading="lazy"${episode.fallbackImage ? ` onerror="this.onerror=null;this.src='${episode.fallbackImage}'"` : ''}>
-      ${episode.isNew ? '<span class="episode-new">Novo</span>' : ''}
       <span class="episode-play-badge" aria-hidden="true">▶</span>
     </a>
     <div class="episode-card-copy">
@@ -235,7 +267,7 @@ function nicoSVG() {
   return `<svg class="friend-art" viewBox="0 0 180 210" role="img" aria-label="Nico, cachorrinho caramelo de camiseta azul com um raio amarelo e controle verde"><path d="M132 157q42 3 24-28" fill="none" stroke="#dba15d" stroke-width="14" stroke-linecap="round"/><ellipse cx="90" cy="204" rx="60" ry="5" fill="#dbeade"/><path d="M65 184v15m49-15v15" stroke="#dba15d" stroke-width="14" stroke-linecap="round"/><path d="M52 201h28m22 0h28" stroke="#d98a49" stroke-width="13" stroke-linecap="round"/><rect x="52" y="157" width="34" height="34" rx="8" fill="#536e7e"/><rect x="96" y="157" width="34" height="34" rx="8" fill="#536e7e"/><path d="M47 128l-15 27m101-27 14 27" stroke="#dba15d" stroke-width="16" stroke-linecap="round"/><path d="M56 114q34-16 68 0l13 53H45z" fill="#4a90ad"/><path d="M94 119l-14 20h12l-8 18 22-25H94l8-13z" fill="#f6d073"/><ellipse cx="42" cy="70" rx="22" ry="41" fill="#b98149" transform="rotate(9 42 70)"/><ellipse cx="138" cy="70" rx="22" ry="41" fill="#b98149" transform="rotate(-9 138 70)"/><ellipse cx="90" cy="71" rx="53" ry="52" fill="#dfab6b"/><path d="M65 28q1-18 21-17l-7 10q17-13 29-4l-13 8" fill="#e8bb7d"/><path d="M53 68q10-8 19-3m35 0q10-6 20 3" fill="none" stroke="#ad7846" stroke-width="3" stroke-linecap="round"/><ellipse cx="68" cy="77" rx="6" ry="9" fill="#634e39"/><ellipse cx="113" cy="77" rx="6" ry="9" fill="#634e39"/><circle cx="66" cy="74" r="2" fill="#fff5da"/><circle cx="111" cy="74" r="2" fill="#fff5da"/><ellipse cx="90" cy="100" rx="29" ry="22" fill="#fff0d4"/><ellipse cx="90" cy="91" rx="10" ry="7" fill="#344b46"/><path d="M78 104q12 12 25 0" fill="none" stroke="#87623f" stroke-width="3" stroke-linecap="round"/><path d="M51 145h78q11 0 14 16 1 13-11 9l-13-6H62l-14 6q-12 4-10-9 2-16 13-16z" fill="#50836f" stroke="#344b46" stroke-width="3"/><path d="M59 151v12m-6-6h12" stroke="#fff5da" stroke-width="3" stroke-linecap="round"/><circle cx="119" cy="153" r="3" fill="#f6d073"/><circle cx="129" cy="160" r="3" fill="#f6d073"/><circle cx="38" cy="153" r="9" fill="#dfab6b"/><circle cx="143" cy="153" r="9" fill="#dfab6b"/></svg>`;
 }
 function friendsOfTheYard() {
-  return `<section class="friends-section" aria-labelledby="friends-title"><div class="section-heading"><div><span class="eyebrow">NOVOS AMIGOS, NOVAS DESCOBERTAS</span><h2 id="friends-title">Amigos do quintal</h2><p>Tico e Nico chegaram para brincar e descobrir com a turma.</p></div></div><div class="friends-grid"><article class="friend-card friend-tico">${ticoSVG()}<div class="friend-copy"><span class="eyebrow">A INVENÇÃO DO MIAU</span><h3>Tico</h3><p>Um robozinho cheio de vontade de ajudar! Adora organizar as coisas e aprende com Miau a seguir instruções bem claras.</p><a class="button secondary small" href="${ticoEpisode.url}" target="_blank" rel="noopener noreferrer" data-watch-video>Ver a história do Tico <span aria-hidden="true">↗</span></a></div></article><article class="friend-card friend-nico">${nicoSVG()}<div class="friend-copy"><span class="eyebrow">O AMIGO QUE ADORA JOGAR</span><h3>Nico</h3><p>Um cachorrinho curioso que chegou com seu controle na pata. Descobriu que jogar com os amigos deixa a aventura ainda melhor!</p><a class="button secondary small" href="${nicoEpisode.url}" target="_blank" rel="noopener noreferrer" data-watch-video>Ver a história do Nico <span aria-hidden="true">↗</span></a></div></article></div></section>`;
+  return `<section class="friends-section" aria-labelledby="friends-title"><div class="section-heading"><div><span class="eyebrow">NOVOS AMIGOS, NOVAS DESCOBERTAS</span><h2 id="friends-title">Amigos do quintal</h2><p>Tico, Nico e Bia chegaram para brincar e descobrir com a turma.</p></div></div><div class="friends-grid"><article class="friend-card friend-tico">${ticoSVG()}<div class="friend-copy"><span class="eyebrow">A INVENÇÃO DO MIAU</span><h3>Tico</h3><p>Um robozinho cheio de vontade de ajudar! Adora organizar as coisas e aprende com Miau a seguir instruções bem claras.</p><a class="button secondary small" href="${ticoEpisode.url}" target="_blank" rel="noopener noreferrer" data-watch-video>Ver a história do Tico <span aria-hidden="true">↗</span></a></div></article><article class="friend-card friend-nico">${nicoSVG()}<div class="friend-copy"><span class="eyebrow">O AMIGO QUE ADORA JOGAR</span><h3>Nico</h3><p>Um cachorrinho curioso que chegou com seu controle na pata. Descobriu que jogar com os amigos deixa a aventura ainda melhor!</p><a class="button secondary small" href="${nicoEpisode.url}" target="_blank" rel="noopener noreferrer" data-watch-video>Ver a história do Nico <span aria-hidden="true">↗</span></a></div></article><article class="friend-card friend-bia"><img class="friend-art" src="assets/amiga-bia.svg" alt="Bia, coelhinha bege de jardineira coral e camiseta lilás, com seu tablet azul." width="180" height="210" loading="lazy"><div class="friend-copy"><span class="eyebrow">A AMIGA QUE FAZ PERGUNTAS</span><h3>Bia</h3><p>Uma coelhinha curiosa que chegou com vontade de brincar! Com Miau e Bit, aprendeu a conferir mensagens e a pedir ajuda quando alguma coisa parece estranha.</p><a class="button secondary small" href="${biaEpisode.url}" target="_blank" rel="noopener noreferrer" data-watch-video>Ver a história da Bia <span aria-hidden="true">↗</span></a></div></article></div></section>`;
 }
 function characters() {
   main.innerHTML = `<section class="page-heading"><div class="eyebrow">AMIGOS, IDEIAS E UM QUINTAL INTEIRINHO.</div><h1>Prazer, sua nova turma!</h1><p>Miau inventa, Bit experimenta e Luma quer explorar. Falta só você para a próxima história começar.</p></section><section class="character-section"><article class="character-card">${catSVG()}<div><span class="eyebrow">O GATINHO INVENTOR</span><h2>Miau</h2><p>Tem ideias até de ponta-cabeça! Guarda parafusos no bolso e adora perguntar: “E se a gente tentasse de outro jeito?”</p><blockquote>“Errar também faz parte de inventar!”</blockquote></div></article><article class="character-card robot">${robotSVG()}<div><span class="eyebrow">O ROBOZINHO CURIOSO</span><h2>Bit</h2><p>É pequeno, gentil e cheio de perguntas. Gosta de seguir pistas, organizar peças e cuidar dos amigos no mundo digital.</p><blockquote>“Bip-bip! Vamos descobrir juntos?”</blockquote></div></article><article class="character-card luma">${lumaSVG()}<div><span class="eyebrow">A GATINHA EXPLORADORA</span><h2>Luma</h2><p>Chegou de mochila nas costas e cheia de perguntas! Adora explorar, seguir pistas e convidar os amigos para descobrir o que vem depois.</p><blockquote>“Vamos descobrir o que tem por lá?”</blockquote><a class="text-link" href="${lumaEpisode.url}" target="_blank" rel="noopener noreferrer" data-watch-video aria-label="Assistir à primeira aventura da Luma no YouTube, em outra aba">Ver sua primeira aventura ↗</a></div></article></section>${friendsOfTheYard()}<section class="team-banner"><img src="assets/quintal.webp" alt="Miau e Bit brincando de inventar no quintal." width="768" height="512"><div><span class="eyebrow">O NOSSO COMBINADO</span><h2>Aqui, toda ideia tem espaço.</h2><p>Você pode tentar, mudar de ideia e começar de novo. Sem corrida e sem nota: a diversão é descobrir junto.</p><a class="button primary" href="#aventuras">Vamos brincar? <span aria-hidden="true">↗</span></a></div></section>`;

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 210" role="img" aria-labelledby="title desc">
+  <title id="title">Bia, amiga do quintal</title>
+  <desc id="desc">Coelhinha bege com orelhas compridas, olhos castanhos, camiseta lilás, jardineira coral e tablet azul.</desc>
+  <ellipse cx="91" cy="204" rx="60" ry="5" fill="#dbeade"/>
+  <circle cx="137" cy="161" r="12" fill="#f7ead4"/>
+  <path d="M66 180v17m47-17v17" stroke="#efd5b2" stroke-width="14" stroke-linecap="round"/>
+  <path d="M52 199h30m18 0h30" stroke="#fff3dc" stroke-width="15" stroke-linecap="round"/>
+  <path d="M49 205h34m16 0h34" stroke="#cb8a74" stroke-width="4" stroke-linecap="round"/>
+  <path d="M54 121q35-16 72 0l10 43H44z" fill="#b5a0cd"/>
+  <path d="M57 145h66v36H57z" fill="#e3a087"/>
+  <rect x="56" y="170" width="28" height="20" rx="6" fill="#e3a087"/>
+  <rect x="96" y="170" width="28" height="20" rx="6" fill="#e3a087"/>
+  <path d="M65 121v35m49-35v35" stroke="#e3a087" stroke-width="9"/>
+  <path d="M61 145h58v22H61z" fill="#e3a087"/>
+  <circle cx="65" cy="145" r="3.5" fill="#fff0d4"/>
+  <circle cx="114" cy="145" r="3.5" fill="#fff0d4"/>
+  <path d="M74 158h29v14H74z" fill="#d88e77"/>
+  <path d="M49 128l-14 12-9-17" fill="none" stroke="#b5a0cd" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 125l-4-11" stroke="#efd5b2" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="23" cy="111" r="10" fill="#efd5b2"/>
+  <path d="M17 109l-4-6m10 3-1-8m7 9 3-6" stroke="#efd5b2" stroke-width="5" stroke-linecap="round"/>
+  <path d="M126 129l13 29-10 5" fill="none" stroke="#b5a0cd" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="61" cy="35" rx="14" ry="34" fill="#efd5b2" transform="rotate(-13 61 35)"/>
+  <ellipse cx="114" cy="34" rx="14" ry="34" fill="#efd5b2" transform="rotate(12 114 34)"/>
+  <ellipse cx="61" cy="35" rx="7" ry="26" fill="#e9b1b3" transform="rotate(-13 61 35)"/>
+  <ellipse cx="114" cy="34" rx="7" ry="26" fill="#e9b1b3" transform="rotate(12 114 34)"/>
+  <ellipse cx="89" cy="86" rx="51" ry="44" fill="#efd5b2"/>
+  <path d="M79 47l6-10 5 10 8-7 1 11" fill="#efd5b2"/>
+  <path d="M58 74q9-7 17-1m29 0q9-6 17 1" fill="none" stroke="#b5957c" stroke-width="2.7" stroke-linecap="round"/>
+  <ellipse cx="69" cy="86" rx="7" ry="10" fill="#684a3f"/>
+  <ellipse cx="110" cy="86" rx="7" ry="10" fill="#684a3f"/>
+  <circle cx="67" cy="83" r="2.5" fill="#fffaf0"/>
+  <circle cx="108" cy="83" r="2.5" fill="#fffaf0"/>
+  <path d="M62 78l-4-4m59 4 4-4" stroke="#684a3f" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="89" cy="106" rx="27" ry="18" fill="#fff3dc"/>
+  <path d="M82 98h14l-7 7z" fill="#d59aa2"/>
+  <path d="M89 104v4m-12 0q12 13 24 0" fill="none" stroke="#8b665f" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M47 102l14 3m57 0 14-3" stroke="#c1a38c" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="104" y="133" width="36" height="52" rx="6" fill="#5b8da5" stroke="#3b6073" stroke-width="2.5" transform="rotate(-8 122 159)"/>
+  <circle cx="112" cy="140" r="2.5" fill="#344b46"/>
+  <circle cx="135" cy="163" r="8" fill="#efd5b2"/>
+</svg>
