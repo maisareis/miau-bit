@@ -1,7 +1,16 @@
 'use strict';
 const CACHE_PREFIX = 'miau-bit-pwa-';
-const CACHE_NAME = 'miau-bit-pwa-episodios-amiga-bia-20261129-v12';
+const CACHE_NAME = 'miau-bit-pwa-missoes-quintal-20261129-v15';
 const APP_FILES = [
+  "novos-jogos/missoes.js",
+  "novos-jogos/missoes.css",
+  "novos-jogos/perfis-espelhados.html",
+  "novos-jogos/cofre-duas-chaves.html",
+  "novos-jogos/nave-instrucoes.html",
+  "novos-jogos/bolhas.html",
+  "novos-jogos/bolhas.css",
+  "novos-jogos/bolhas-modelo.js",
+  "novos-jogos/bolhas.js",
   "assets/amiga-bia.svg",
   "assets/episodio-bia.jpg",
   "assets/episodio-tico-botao-errado.jpg",

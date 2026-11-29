@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fbf8ee">
+  <meta name="description" content="Ajude Tico a fabricar bolhas com regras, testes e repetições. Um jogo do Miau & Bit para aprender brincando.">
+  <title>A Fábrica de Bolhas do Tico · Miau &amp; Bit</title>
+  <link rel="icon" href="../assets/icons/favicon-32-v2.png">
+  <link rel="stylesheet" href="jogos.css"><link rel="stylesheet" href="bolhas.css">
+  <script defer src="bolhas-modelo.js"></script><script defer src="bolhas.js"></script>
+</head>
+<body class="bubble-page">
+<main class="game-wrap factory-wrap">
+  <nav class="game-nav" aria-label="Navegação do portal"><a href="../index.html#inicio">Início do portal</a><a href="../index.html#aventuras">Mais jogos</a></nav>
+  <header class="factory-heading"><div><span class="eyebrow">MIAU &amp; BIT · PEQUENOS PROGRAMADORES</span><h1>A Fábrica de Bolhas do Tico</h1><p>Monte as regras e veja sua ideia ganhar o céu.</p></div><div class="factory-tools"><button id="read-goal" class="soft-button" type="button">Ouvir missão</button><button id="sound-toggle" class="soft-button" type="button" aria-pressed="false">Som: desligado</button></div></header>
+  <nav id="phase-picker" class="phase-picker factory-phases" aria-label="Escolher desafio"></nav>
+  <p id="saved-progress" class="saved-progress"></p>
+  <section class="factory-layout" aria-label="Oficina de bolhas">
+    <div class="factory-visual">
+      <div class="order-card"><div><span class="eyebrow">PEDIDO DO TICO</span><h2 id="level-name"></h2><p id="goal"></p></div><div id="target-picture" class="target-picture" aria-hidden="true"></div></div>
+      <div id="workshop" class="bubble-workshop">
+        <div class="workshop-window" aria-hidden="true"><span></span></div><div class="workshop-shelf" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="factory-tico"><p id="tico-speech">Vamos testar uma ideia?</p><img src="tico.svg" alt="Tico, robozinho branco e amarelo com dois olhos azuis e duas esteiras" width="180" height="210"></div>
+        <div class="bubble-machine" aria-hidden="true"><span class="machine-bulb"></span><span class="machine-nozzle"></span><span class="machine-dial">✦</span><span class="machine-feet"></span></div>
+        <div class="bubble-slot"><div id="current-bubble" class="soap-bubble size-small mark-drop" hidden><span class="bubble-mark" aria-hidden="true"></span></div><span id="bubble-state" class="bubble-state">Sua bolha aparece aqui</span></div>
+        <div class="workshop-table" aria-hidden="true"></div>
+      </div>
+      <div class="delivery-panel"><div class="delivery-heading"><h3>Bolhas entregues</h3><strong id="delivery-count">0 / 2</strong></div><div id="delivered-bubbles" class="delivered-bubbles" aria-label="Bolhas que já voaram"></div><p id="factory-status" class="factory-status">Tico está esperando suas regras.</p></div>
+    </div>
+    <section class="game-panel factory-panel" aria-labelledby="rules-title">
+      <div class="rules-heading"><span class="step-dot" aria-hidden="true">✦</span><div><h2 id="rules-title">A receita das bolhas</h2><p>A primeira regra que combinar entra em ação.</p></div></div>
+      <div id="repeat-block" class="repeat-block"><label for="repeat-count">Repetir a receita</label><select id="repeat-count"><option value="1">1 volta</option><option value="2">2 voltas</option><option value="3">3 voltas</option></select><p id="repeat-help">Em cada volta, passam duas bolhas.</p></div>
+      <ol id="rules" class="bubble-rules" aria-label="Suas regras"></ol>
+      <div class="rule-toolbar"><button id="add-rule" type="button" class="add-rule">+ Criar regra</button><span id="rule-count"></span></div>
+      <div class="factory-actions"><button id="run" class="primary-button" type="button" disabled>Testar a fábrica</button><button id="stop" class="soft-button" type="button" hidden>Parar teste</button><button id="reset" class="soft-button" type="button">Recomeçar</button></div>
+      <p id="feedback" class="game-feedback" role="status" aria-live="polite">Complete as regras e aperte Testar a fábrica.</p>
+      <button id="hint" class="hint-button" type="button" aria-expanded="false" aria-controls="hint-copy">Uma dica do Tico</button><p id="hint-copy" class="hint-copy" hidden></p>
+      <section id="victory" class="factory-victory" hidden aria-labelledby="victory-title"><span class="victory-spark" aria-hidden="true">✦</span><h3 id="victory-title" tabindex="-1">Pedido pronto!</h3><p id="lesson"></p><p id="save-message" class="save-message"></p><button id="next" type="button" class="primary-button">Próximo desafio</button></section>
+    </section>
+  </section>
+  <p class="game-note">Pode experimentar! Se uma bolha sair diferente, mude as regras e teste outra vez.</p>
+  <footer>Miau &amp; Bit · Criado e desenvolvido por Maisa Araujo</footer>
+</main>
+</body></html>

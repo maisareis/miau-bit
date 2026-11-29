@@ -78,3 +78,10 @@ O Labirinto dos Anúncios e O Teatro do Tico aparecem na página inicial e em Av
 O progresso destes jogos usa `miau-bit-labirinto-anuncios-v1` e `miau-bit-teatro-tico-v1` e entra na cópia de conquistas. A coleção de quinze estrelas, suas fases e os desbloqueios anteriores continuam preservados.
 
 No Teatro do Tico, o comando Dizer olá toca uma fala robótica em português brasileiro, incluída no próprio jogo para funcionar offline. O botão Voz do Tico permite ligar ou desligar o som; a sequência espera a fala terminar antes de continuar.
+
+
+## A Fábrica de Bolhas do Tico
+
+Em `novos-jogos/bolhas.html`, seis desafios apresentam condições, testes, correção de regras e repetições. A criança escolhe o que fazer com cada bolha; tamanho e desenho permitem jogar sem depender apenas das cores. O jogo tem dicas, controles por toque e teclado, leitura da missão conforme as vozes do aparelho e efeitos sonoros opcionais. Os arquivos e as fontes são locais para permitir uso offline depois de atualizar o aplicativo.
+
+O progresso usa somente a chave `miau-bit-fabrica-bolhas-v1` (de zero a seis) e participa de Guardar uma cópia e Recuperar conquistas. A importação conserva o maior avanço. A coleção de quinze estrelas, os desbloqueios, os jogos existentes e o contador de visitas mantêm seus dados e identificadores. O novo jogo aparece em Início e Aventuras, sem selo Novo.

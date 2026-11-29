@@ -303,12 +303,18 @@ function novaAventuraArt(id) {
   const drawings = {farol: farol, circuito: circuito, travessia: luma};
   return '<svg class="art-svg" viewBox="0 0 250 160" aria-hidden="true">' + drawings[id] + '</svg>';
 }
-function novosJogosSection() {
+function novosJogosSection(filter = 'todas') {
   const games = [
-    {id:'labirinto',name:'O Labirinto dos Anúncios',series:'GUARDIÕES DO MUNDO DIGITAL',text:'Ajude Nico a buscar peças para o foguete e descubra o que fazer quando uma propaganda aparece.',friend:'nico',label:'Jogar com Nico'},
-    {id:'teatro',name:'O Teatro do Tico',series:'PEQUENOS PROGRAMADORES',text:'Escolha os comandos, acenda o palco e crie uma apresentação com o robozinho do Miau.',friend:'tico',label:'Criar uma cena'}
+    {id:'labirinto',filter:'proteger',name:'O Labirinto dos Anúncios',series:'GUARDIÕES DO MUNDO DIGITAL',text:'Ajude Nico a buscar peças para o foguete e descubra o que fazer quando uma propaganda aparece.',friend:'nico',label:'Jogar com Nico',phases:3,props:['✦','⚙']},
+    {id:'teatro',filter:'logica',name:'O Teatro do Tico',series:'PEQUENOS PROGRAMADORES',text:'Escolha os comandos, acenda o palco e crie uma apresentação com o robozinho do Miau.',friend:'tico',label:'Criar uma cena',phases:3,props:['✧','♫']},
+    {id:'bolhas',filter:'logica',name:'A Fábrica de Bolhas do Tico',series:'PEQUENOS PROGRAMADORES',text:'Crie regras, transforme as bolhas e repita sua receita. Tico está esperando suas ideias!',friend:'tico',label:'Fabricar bolhas',phases:6,props:['◌','✿']},
+    {id:'perfis-espelhados',filter:'proteger',name:'Bia e os Perfis Espelhados',series:'GUARDIÕES DO MUNDO DIGITAL',text:'Compare as pistas e ajude Bia a descobrir em quem confiar.',art:'assets/amiga-bia.svg',label:'Investigar com Bia',phases:3,props:['🔎','💬']},
+    {id:'cofre-duas-chaves',filter:'proteger',name:'O Cofre das Duas Chaves',series:'GUARDIÕES DO MUNDO DIGITAL',text:'Proteja a invenção da turma com duas etapas diferentes.',art:'novos-jogos/nico.svg',label:'Proteger o cofre',phases:3,props:['🔑','🔒']},
+    {id:'nave-instrucoes',filter:'logica',name:'A Nave das Instruções',series:'PEQUENOS PROGRAMADORES',text:'Programe a nave, desvie dos asteroides e resgate seus amigos.',art:'novos-jogos/tico.svg',label:'Pilotar a nave',phases:3,props:['🚀','✦']}
   ];
-  return `<section class="adventure-section new-games-section" aria-labelledby="new-games-title"><div class="section-heading"><div><span class="eyebrow">NICO E TICO TÊM UMA MISSÃO PARA VOCÊ</span><h2 id="new-games-title">Dois jogos novos no quintal!</h2><p>Três fases em cada aventura. Vamos experimentar?</p></div></div><div class="new-game-grid">${games.map(game=>`<a class="adventure-card new-game-card" href="novos-jogos/${game.id}.html"><div class="new-game-art new-game-art-${game.id}" aria-hidden="true"><span class="new-game-badge">Novo jogo</span><span class="new-game-prop">${game.id==='labirinto'?'✦':'✧'}</span><img src="novos-jogos/${game.friend}.svg" alt="" width="180" height="210" loading="lazy"><span class="new-game-prop">${game.id==='labirinto'?'⚙':'♫'}</span></div><div class="card-content"><div class="card-label"><span>${game.series}</span><span>3 fases</span></div><h3>${game.name}</h3><p>${game.text}</p><div class="card-cta">${game.label}<span aria-hidden="true">✦</span></div></div></a>`).join('')}</div></section>`;
+  const visibleGames = games.filter(game => filter === 'todas' || game.filter === filter);
+  if (!visibleGames.length) return '';
+  return `<section class="adventure-section new-games-section" aria-labelledby="new-games-title"><div class="section-heading"><div><h2 id="new-games-title">Brincadeiras com a turma</h2><p>Escolha um desafio e experimente suas ideias!</p></div></div><div class="new-game-grid">${visibleGames.map(game=>`<a class="adventure-card new-game-card" href="novos-jogos/${game.id}.html"><div class="new-game-art new-game-art-${game.id}" aria-hidden="true"><span class="new-game-prop">${game.props[0]}</span><img src="${game.art || 'novos-jogos/' + game.friend + '.svg'}" alt="" width="180" height="210" loading="lazy"><span class="new-game-prop">${game.props[1]}</span></div><div class="card-content"><div class="card-label"><span>${game.series}</span><span>${game.phases} desafios</span></div><h3>${game.name}</h3><p>${game.text}</p><div class="card-cta">${game.label}<span aria-hidden="true">✦</span></div></div></a>`).join('')}</div></section>`;
 }
 
 function novasAventurasSection() {
@@ -337,7 +343,7 @@ function route() {
   else { home(); decorateJourneyHome(); }
   if (hash === 'inicio' || hash === 'aventuras') {
     const anchor = main.querySelector(hash === 'inicio' ? '.welcome-strip' : '.page-heading');
-    if (anchor) anchor.insertAdjacentHTML('afterend', novosJogosSection());
+    if (anchor) anchor.insertAdjacentHTML('afterend', '<div id="standalone-adventures">' + novosJogosSection() + '</div>');
     main.insertAdjacentHTML('beforeend', novasAventurasSection());
   }
   const titles = {episodios:'Histórias para assistir',inicio:'O quintal das ideias',turma:'Conheça a turma',aventuras:'Escolha sua aventura',conquistas:'Minhas descobertas',novidades:'As surpresas da Luma'};

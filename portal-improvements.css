@@ -52,7 +52,7 @@
   .progress-transfer-actions { flex-direction: column; align-items: stretch; }
   .progress-transfer-actions .button { justify-content: center; width: 100%; }
 }
-.new-game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.new-game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .new-game-art{height:210px;position:relative;display:flex;align-items:center;justify-content:center;gap:40px;margin:12px;border-radius:14px;overflow:hidden}
 .new-game-art img{height:190px;width:auto;position:relative;z-index:1;transition:transform .25s}
 .new-game-card:hover .new-game-art img{transform:translateY(-4px)}
@@ -64,3 +64,15 @@
 .new-game-card .card-content p{min-height:0}.new-games-section{margin-top:48px;margin-bottom:60px}
 @media(max-width:650px){.new-game-grid{grid-template-columns:1fr}.new-game-art{height:190px;gap:28px}.new-game-art img{height:176px}.new-game-prop{font-size:2.3rem}}
 @media(prefers-reduced-motion:reduce){.new-game-art img{transition:none}}
+
+/* A fábrica usa a mesma turma e a paleta das aventuras do portal. */
+.new-game-art-bolhas{background:#ddece8;background-image:radial-gradient(circle at 18% 35%,#e4c9df 0 25px,#b88eae 26px 27px,transparent 28px),radial-gradient(circle at 83% 55%,#bddce6 0 31px,#82aab7 32px 33px,transparent 34px)}
+.new-game-art-bolhas .new-game-prop{font-size:2.2rem;color:#8b6d9e}
+.new-game-art-bolhas .new-game-prop:first-child{color:#497e8d}
+.new-game-art{gap:20px}.new-game-card .card-label{flex-wrap:wrap}.new-game-grid .new-game-card{display:flex;flex-direction:column}.new-game-grid .card-content{display:flex;flex:1;flex-direction:column}.new-game-grid .card-cta{margin-top:auto}
+@media(min-width:651px) and (max-width:1000px){.new-game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.new-game-grid .new-game-card:last-child{grid-column:1/-1;max-width:calc(50% - 12px)}}
+@media(max-width:650px){.new-game-grid{grid-template-columns:1fr}.new-game-art{gap:28px}}
+.new-game-art-perfis-espelhados {background: #e8dff1}
+.new-game-art-cofre-duas-chaves {background: #f8e8ba}
+.new-game-art-nave-instrucoes {background: #283954}
+.new-game-art-nave-instrucoes .new-game-prop {color: #f1ca69}

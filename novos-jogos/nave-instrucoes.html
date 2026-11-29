@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf8ee">
+  <title>A Nave das Instruções · Miau &amp; Bit</title>
+  <link rel="icon" href="../assets/icons/favicon-32-v2.png">
+  <link rel="stylesheet" href="jogos.css">
+  <link rel="stylesheet" href="missoes.css">
+  <script defer src="comum.js"></script>
+  <script defer src="missoes.js"></script>
+</head>
+<body class="mission-page" data-game="nave-instrucoes">
+<main class="game-wrap">
+  <nav class="game-nav" aria-label="Voltar ao portal">
+    <a href="../index.html#inicio">Início do portal</a>
+    <a href="../index.html#aventuras">Mais jogos</a>
+  </nav>
+  <header class="game-heading mission-header">
+    <img src="tico.svg" alt="">
+    <div><span class="eyebrow">PEQUENOS PROGRAMADORES</span><h1>A Nave das Instruções</h1><p>Programe a nave, desvie dos asteroides e resgate seus amigos.</p></div>
+  </header>
+  <nav id="phase-picker" class="phase-picker" aria-label="Escolher fase"></nav>
+  <p id="saved-progress" class="saved-progress"></p>
+  <section class="mission-heading">
+    <div><h2 id="level-name" tabindex="-1"></h2><p id="goal"></p></div>
+    <button id="read-goal" class="soft-button" type="button">Ouvir missão</button>
+  </section>
+  <section class="game-panel" aria-labelledby="level-name">
+    <div id="play"></div>
+    <p id="feedback" class="game-feedback" role="status"></p>
+    <button id="next" class="primary-button" type="button" hidden></button>
+  </section>
+  <footer>Miau &amp; Bit</footer>
+</main>
+</body>
+</html>

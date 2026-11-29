@@ -128,11 +128,12 @@ function decorateJourneyHome() {
 }
 function renderAdventureCatalogue() {
   const filters = [['todas','Todas as aventuras'],['logica','Criar caminhos'],['criar','Acender ideias'],['descobrir','Procurar pistas'],['proteger','Cuidar da turma'],['novas','O novo cantinho']];
-  main.innerHTML = '<section class="page-heading"><span class="eyebrow">PORTAS ABERTAS PARA A IMAGINAÇÃO</span><h1>Uma história para cada “e se…”</h1><p>Quinze jogos, novos caminhos e muitas fases. Escolha sua próxima descoberta!</p><div class="filter-bar" aria-label="Tipos de aventura">' +
+  main.innerHTML = '<section class="page-heading"><span class="eyebrow">PORTAS ABERTAS PARA A IMAGINAÇÃO</span><h1>Uma história para cada “e se…”</h1><p>Jogos de lógica, aventuras e mistérios pelo quintal. Escolha sua próxima descoberta!</p><div class="filter-bar" aria-label="Tipos de aventura">' +
     filters.map(f => '<button class="filter ' + (f[0] === 'todas' ? 'active' : '') + '" data-filter="' + f[0] + '" aria-pressed="' + (f[0] === 'todas') + '">' + f[1] + '</button>').join('') +
     '</div></section><section class="full-adventures"><div class="adventure-grid" id="filtered-adventures">' + adventures.map(journeyCard).join('') + '</div></section>';
   $$('[data-filter]').forEach(button => button.onclick = () => {
     $$('[data-filter]').forEach(b => { b.classList.toggle('active',b === button); b.setAttribute('aria-pressed',String(b === button)); });
+    $('#standalone-adventures').innerHTML = novosJogosSection(button.dataset.filter);
     $('#filtered-adventures').innerHTML = adventures.filter(a => button.dataset.filter === 'todas' || (button.dataset.filter === 'novas' ? a.bonus : a.filter === button.dataset.filter)).map(journeyCard).join('');
   });
 }

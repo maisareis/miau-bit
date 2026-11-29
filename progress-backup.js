@@ -10,7 +10,11 @@
     'miau-bit-journey-party-v1': [0, 4], 'miau-bit-journey-party-v2': [0, 4],
     'miau-bit-aventura-mundo': [1, 10], 'miau-bit-dimensao-fragmentos-v1': [0, 3],
     'miau-bit-coracao-dimensoes-fases-v1': [1, 5],
-    'miau-bit-labirinto-anuncios-v1': [0, 3], 'miau-bit-teatro-tico-v1': [0, 3]
+    'miau-bit-labirinto-anuncios-v1': [0, 3], 'miau-bit-teatro-tico-v1': [0, 3],
+    'miau-bit-fabrica-bolhas-v1': [0, 6],
+    'miau-bit-perfis-espelhados-v1': [0, 3],
+    'miau-bit-cofre-duas-chaves-v1': [0, 3],
+    'miau-bit-nave-instrucoes-v1': [0, 3]
   };
   const flagKeys = new Set(['miau-bit-intermundo-glitch-completo', 'miau-bit-dimensao-3d-concluida',
     'miau-bit-guardiao-das-dimensoes', 'miau-bit-floresta-luzes-offline-vitoria']);
@@ -71,7 +75,8 @@
     const stars = progress['miau-bit-stars-v1'] ? decode('miau-bit-stars-v1', progress['miau-bit-stars-v1']).length : 0;
     const phases = progress['miau-bit-phases-v1'] ? Object.values(decode('miau-bit-phases-v1', progress['miau-bit-phases-v1'])).reduce((a, b) => a + b, 0) : 0;
     const worlds = [...flagKeys].filter(key => /aventura-mundo\d+-completo$/.test(key) && progress[key]).length;
-    const extras = ['miau-bit-labirinto-anuncios-v1', 'miau-bit-teatro-tico-v1'].reduce((total,key) => total + (progress[key] ? decode(key,progress[key]) : 0), 0);
+    const extras = ['miau-bit-labirinto-anuncios-v1', 'miau-bit-teatro-tico-v1', 'miau-bit-fabrica-bolhas-v1',
+      'miau-bit-perfis-espelhados-v1', 'miau-bit-cofre-duas-chaves-v1', 'miau-bit-nave-instrucoes-v1'].reduce((total,key) => total + (progress[key] ? decode(key,progress[key]) : 0), 0);
     return {stars, phases, worlds, extras};
   }
   function exportData(storage) {
@@ -115,7 +120,7 @@
   const input = document.getElementById('progress-file'), status = document.getElementById('progress-transfer-status');
   const review = document.getElementById('progress-import-review'), description = document.getElementById('progress-import-description');
   let pending = null;
-  const counts = value => value.stars + ' aventuras descobertas, ' + value.phases + ' fases e ' + value.worlds + ' mundos concluídos' + (value.extras ? ', mais ' + value.extras + ' fases dos jogos novos' : '');
+  const counts = value => value.stars + ' aventuras descobertas, ' + value.phases + ' fases e ' + value.worlds + ' mundos concluídos' + (value.extras ? ', mais ' + value.extras + ' desafios das brincadeiras da turma' : '');
   const report = message => { status.textContent = message; };
   exportButton.addEventListener('click', () => {
     try {

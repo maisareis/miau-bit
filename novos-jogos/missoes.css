@@ -1,0 +1,28 @@
+.mission-page .game-wrap {max-width: 960px}
+.mission-header {display: flex; gap: 24px; align-items: center}
+.mission-header img {width: clamp(64px, 16vw, 130px); max-height: 140px; object-fit: contain}
+.mission-header p {margin-bottom: 0}
+.mission-actions {display: flex; flex-wrap: wrap; gap: 10px}
+.mission-page .game-feedback {min-height: auto; margin: 16px 0 0}
+.mission-page #next {margin-top: 16px}
+.profile-grid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px}
+.profile-grid article {background: var(--lilac); border-radius: 14px; padding: 14px; overflow-wrap: anywhere}
+.profile-grid h3 {margin: 6px 0}
+.profile-grid p {margin: 0}
+.profile-avatar {font-size: 1.7rem}
+.vault-lock {background: var(--mint); border-radius: 14px; padding: 12px 18px; font-weight: 700}
+.device-code {margin: 12px 0 0}
+.ship-layout {display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 24px}
+.ship-grid {display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px; background: #202941; border-radius: 14px}
+.ship-cell {display: grid; place-items: center; aspect-ratio: 1; border-radius: 8px; color: white; background: #354260; font-size: clamp(1.1rem, 6vw, 1.85rem)}
+.ship-cell.cell-g {background: #315e68}
+.ship-legend {margin: 8px 0 0}
+.ship-program {display: flex; flex-wrap: wrap; list-style: none; gap: 8px; padding: 0}
+.ship-layout .directions button {background: #e8dff1}
+@media (max-width: 640px) {
+  .mission-page .game-wrap {padding-inline: 16px}
+  .mission-page .game-panel {padding: 14px}
+  .mission-header {gap: 12px}
+  .mission-page .mission-heading {align-items: start; flex-wrap: wrap}
+  .ship-layout {grid-template-columns: 1fr}
+}
