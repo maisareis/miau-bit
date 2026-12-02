@@ -34,12 +34,6 @@ Projeto desenvolvido com HTML, CSS e JavaScript, sem etapa de compilação. Para
 
 O arquivo `sw.js` gerencia o cache dos arquivos para uso offline. Uma nova versão só é ativada após concluir o download do pacote.
 
-## Contador de visitas
-
-Uma pequena patinha no rodapé mostra uma estimativa de acessos por meio de um serviço externo. Ela fica oculta quando o aparelho está offline ou o serviço está indisponível, sem afetar os jogos.
-
-Os detalhes estão em [Autoria e condições de uso](autoria.html).
-
 ## Autoria e condições de uso
 
 Projeto Criado e desenvolvido por **Maisa Araujo**.
@@ -84,4 +78,4 @@ No Teatro do Tico, o comando Dizer olá toca uma fala robótica em português br
 
 Em `novos-jogos/bolhas.html`, seis desafios apresentam condições, testes, correção de regras e repetições. A criança escolhe o que fazer com cada bolha; tamanho e desenho permitem jogar sem depender apenas das cores. O jogo tem dicas, controles por toque e teclado, leitura da missão conforme as vozes do aparelho e efeitos sonoros opcionais. Os arquivos e as fontes são locais para permitir uso offline depois de atualizar o aplicativo.
 
-O progresso usa somente a chave `miau-bit-fabrica-bolhas-v1` (de zero a seis) e participa de Guardar uma cópia e Recuperar conquistas. A importação conserva o maior avanço. A coleção de quinze estrelas, os desbloqueios, os jogos existentes e o contador de visitas mantêm seus dados e identificadores. O novo jogo aparece em Início e Aventuras, sem selo Novo.
+O progresso usa somente a chave `miau-bit-fabrica-bolhas-v1` (de zero a seis) e participa de Guardar uma cópia e Recuperar conquistas. A importação conserva o maior avanço. A coleção de quinze estrelas, os desbloqueios e os jogos existentes mantêm seus dados e identificadores. O novo jogo aparece em Início e Aventuras, sem selo Novo.
