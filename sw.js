@@ -1,6 +1,6 @@
 'use strict';
 const CACHE_PREFIX = 'miau-bit-pwa-';
-const CACHE_NAME = 'miau-bit-pwa-sem-contador-20261202-v16';
+const CACHE_NAME = 'miau-bit-pwa-sem-contador-20261203-v17';
 const APP_FILES = [
   "novos-jogos/missoes.js",
   "novos-jogos/missoes.css",

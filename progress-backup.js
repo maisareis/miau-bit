@@ -67,7 +67,8 @@
     const progress = Object.create(null);
     for (const key of keys) {
       const raw = storage.getItem(key);
-      if (raw !== null) { decode(key, raw); progress[key] = raw; }
+      if (raw === null) continue;
+      try { decode(key, raw); progress[key] = raw; } catch (_) { /* valor inválido no aparelho: ignora só essa chave */ }
     }
     return progress;
   }
