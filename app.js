@@ -187,7 +187,59 @@ const biaEpisode = {
   gameURL: '#aventura/safety',
   gameLabel: 'Brincar de cuidar das informações'
 };
-const episodes = [biaEpisode, ticoButtonEpisode, hackedBitEpisode, curiousEpisode, scrambledPathEpisode, nicoEpisode, ticoEpisode, portinhaEpisode, senhaEpisode, brincadeiraEpisode, guardianEpisode, lumaEpisode, presenteEpisode, firstEpisode];
+const newEpisodes = [
+  {
+    "title": "Tico e o Jardim Apressado",
+    "series": "DESCOBERTAS NO QUINTAL",
+    "duration": "1 min e 3 s",
+    "url": "https://youtu.be/RPPbrproK3c",
+    "image": "assets/miniatura-RPPbrproK3c.jpg",
+    "alt": "Luma, a gatinha cinza de jardineira lilás, ao lado de um vasinho com uma sementinha, e Tico, o robozinho, segurando um saco de sementes perto de um regador amarelo bem grande.",
+    "description": "Tico quer ver o jardim crescer depressa. No quintal, ele descobre que cuidar também é saber esperar."
+  },
+  {
+    "title": "A Noite em que os Brinquedos Acordaram",
+    "series": "GUARDIÕES DO MUNDO DIGITAL",
+    "url": "https://youtu.be/L3lKgowSqNU",
+    "image": "assets/miniatura-L3lKgowSqNU.jpg",
+    "alt": "Miau, o gato laranja de óculos, acende a luz de um quarto à noite, com Tico ao lado. Na estante há um ursinho de pelúcia e outros brinquedos, e o relógio marca meia-noite.",
+    "description": "À meia-noite, um ursinho repete uma conversa. Miau e Tico investigam como ele conseguiu ouvir."
+  },
+  {
+    "title": "Nico e a Máquina que Roubava Rostos",
+    "series": "GUARDIÕES DO MUNDO DIGITAL",
+    "url": "https://youtu.be/-jmbNU9rNGc",
+    "image": "assets/miniatura--jmbNU9rNGc.jpg",
+    "alt": "Nico, um cachorrinho de capa de super-herói, segura uma foto diante de uma cabine de fotos azul com uma estrela. Numa tela ao lado aparece a imagem dele de super-herói.",
+    "description": "Nico experimenta uma máquina que transforma fotos em super-heróis. Onde mais o rosto dele vai aparecer?"
+  },
+  {
+    "title": "Bit e o Reino Debaixo da Cama",
+    "series": "DESCOBERTAS NO QUINTAL",
+    "url": "https://youtu.be/RxtwVT9vsNM",
+    "image": "assets/miniatura-RxtwVT9vsNM.jpg",
+    "alt": "Uma meia verde de bolinhas, com botões no lugar dos olhos, ao lado de um castelinho de brinquedo, casinhas de madeira e uma coroa, no chão de um quarto.",
+    "description": "Uma busca debaixo da cama leva Bit a um reino escondido."
+  },
+  {
+    "title": "Tico e a Chuva de Pipoca",
+    "series": "PEQUENOS PROGRAMADORES",
+    "url": "https://youtu.be/t-gS0YI6ssY",
+    "image": "assets/miniatura-t-gS0YI6ssY.jpg",
+    "alt": "Num quintal à noite, com uma tela de cinema ao fundo, Luma, a gatinha cinza, aponta para cima com uma interrogação ao lado. Tico, o robozinho, está perto de uma pipoqueira cercada de pipoca, e Miau, de óculos, está sentado ao lado.",
+    "description": "A pipoqueira de Tico continua trabalhando mesmo com o pote cheio. Que instrução está faltando?"
+  },
+  {
+    "title": "Planeta dos Robôs",
+    "series": "DESCOBERTAS NO QUINTAL",
+    "duration": "2 min",
+    "url": "https://youtu.be/rggfEaKK4Dc",
+    "image": "assets/miniatura-rggfEaKK4Dc.jpg",
+    "alt": "Miau, o gato laranja de óculos, e Tico, o robozinho, numa cidade futurista e colorida, com uma nave de porta aberta ao fundo e um robô luminoso brilhando num prédio.",
+    "description": "Miau e Tico chegam ao Planeta dos Robôs e recebem um pedido de ajuda: algo estranho está acontecendo com o sistema do planeta. Dá para descobrir o que houve?"
+  }
+];
+const episodes = [...newEpisodes, biaEpisode, ticoButtonEpisode, hackedBitEpisode, curiousEpisode, scrambledPathEpisode, nicoEpisode, ticoEpisode, portinhaEpisode, senhaEpisode, brincadeiraEpisode, guardianEpisode, lumaEpisode, presenteEpisode, firstEpisode];
 function lumaSVG() {
   return `<svg viewBox="0 0 180 210" aria-hidden="true"><path d="M137 156q40-3 20-39" fill="none" stroke="#a7a8b2" stroke-width="17" stroke-linecap="round"/><path d="M147 126l8 8m0 10 7 5" stroke="#858695" stroke-width="5" stroke-linecap="round"/><rect x="43" y="121" width="94" height="65" rx="20" fill="#e6b64e"/><path d="M52 148l-19 19m94-19 19 19" stroke="#a7a8b2" stroke-width="15" stroke-linecap="round"/><circle cx="30" cy="169" r="9" fill="#f9f5eb"/><circle cx="149" cy="169" r="9" fill="#f9f5eb"/><path d="M58 183v16m63-16v16" stroke="#a7a8b2" stroke-width="18" stroke-linecap="round"/><path d="M47 200h24m39 0h25" stroke="#9180b4" stroke-width="13" stroke-linecap="round"/><path d="M54 133q35-19 72 0l8 37H46z" fill="#fff3dc"/><path d="M61 130v22h56v-22m-62 19h69v36H55z" fill="#a694c3"/><path d="M60 137v15m59-15v15" stroke="#8572a4" stroke-width="6"/><circle cx="61" cy="152" r="4" fill="#f5cf65"/><circle cx="118" cy="152" r="4" fill="#f5cf65"/><path d="M30 68 28 15l43 27m39-2 42-25-5 56" fill="#a7a8b2"/><path d="M40 49 38 30l18 16m70 0 16-16-2 22" fill="#eab9ba"/><ellipse cx="89" cy="84" rx="68" ry="59" fill="#b9bac3"/><path d="M72 30 83 17l5 16 13-13 1 17" fill="#b9bac3"/><path d="m76 43 7 12m15-12-6 12M26 85l12 4m102 0 12-4" stroke="#8d8e9d" stroke-width="5" stroke-linecap="round"/><ellipse cx="89" cy="111" rx="36" ry="25" fill="#f9f5eb"/><ellipse cx="59" cy="82" rx="9" ry="12" fill="#477b5c"/><ellipse cx="118" cy="82" rx="9" ry="12" fill="#477b5c"/><ellipse cx="59" cy="83" rx="4" ry="8" fill="#253e36"/><ellipse cx="118" cy="83" rx="4" ry="8" fill="#253e36"/><circle cx="56" cy="78" r="3" fill="#fff"/><circle cx="115" cy="78" r="3" fill="#fff"/><path d="M81 100h16l-8 8" fill="#cf8e98"/><path d="M76 113q13 16 26 0" fill="none" stroke="#6d535c" stroke-width="3" stroke-linecap="round"/><path d="M47 104l-19-4m18 12-19 3m105-11 18-4m-18 12 19 3" stroke="#8d8e9d" stroke-width="2" stroke-linecap="round"/></svg>`;
 }
@@ -226,21 +278,21 @@ function episodeCard(episode) {
       <span class="eyebrow">${episode.series}</span>
       <h2>${episode.title}</h2>
       <p>${episode.description}</p>
-      <div class="episode-meta"><span>◷ ${episode.duration}</span><span>✦ Para curiosos de 6 anos ou mais</span></div>
+      <div class="episode-meta">${episode.duration ? `<span>◷ ${episode.duration}</span>` : ''}<span>✦ Para curiosos de 6 anos ou mais</span></div>
       <div class="episode-actions">
         <a class="button primary" href="${episode.url}" target="_blank" rel="noopener noreferrer" data-watch-video aria-label="Assistir a ${episode.title} no YouTube, em outra aba">Assistir no YouTube <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="${episode.gameURL}">${episode.gameLabel} ↗</a>
+        ${episode.gameURL ? `<a class="text-link" href="${episode.gameURL}">${episode.gameLabel} ↗</a>` : ''}
       </div>
       <p class="episode-online-note">O vídeo abre no YouTube, em outra aba, e precisa de internet. Os jogos preparados continuam funcionando offline.</p>
     </div>
   </article>`;
 }
 function episodePage() {
-  const filters = [['todas','Todas as histórias'],['guardioes','Guardiões do Mundo Digital'],['programadores','Pequenos Programadores']];
+  const filters = [['todas','Todas as histórias'],['guardioes','Guardiões do Mundo Digital'],['programadores','Pequenos Programadores'],['quintal','Descobertas no Quintal']];
   main.innerHTML = `<section class="page-heading episode-heading"><span class="eyebrow">PEQUENAS AVENTURAS, GRANDES DESCOBERTAS</span><h1>Histórias esperam por você!</h1><p>Escolha uma série e venha descobrir com a turma.</p><div class="episode-filters" role="group" aria-label="Escolher uma série">${filters.map(([id,label]) => `<button class="episode-filter" type="button" data-episode-series="${id}" aria-pressed="${id === 'todas'}">${label}</button>`).join('')}</div><p class="episode-filter-count" id="episode-filter-count" role="status" aria-live="polite">${episodes.length} histórias para descobrir.</p></section><section class="episode-library"><div id="episode-list">${episodes.map(episodeCard).join('')}</div><div class="episode-after"><span aria-hidden="true">✦</span><div><h2>Agora é a sua vez de descobrir!</h2><p>Escolha uma aventura para brincar com as ideias das histórias.</p></div><a class="button secondary" href="#aventuras">Escolher uma aventura</a></div></section>`;
   $$('[data-episode-series]').forEach(button => button.addEventListener('click', () => {
     const series = button.dataset.episodeSeries;
-    const selected = episodes.filter(episode => series === 'todas' || (series === 'guardioes' ? episode.series.startsWith('GUARDIÕES') : episode.series.startsWith('PEQUENOS')));
+    const selected = episodes.filter(episode => series === 'todas' || episode.series.startsWith(button.textContent.toLocaleUpperCase('pt-BR')));
     $$('[data-episode-series]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
     $('#episode-list').innerHTML = selected.map(episodeCard).join('');
     $('#episode-filter-count').textContent = selected.length + (selected.length === 1 ? ' história para descobrir.' : ' histórias para descobrir.');
@@ -278,7 +330,7 @@ function gameShell(a, story, stage, panel, note) {
   main.innerHTML=`<section class="breadcrumb"><a href="#aventuras">← Todas as aventuras</a><span aria-hidden="true"> / </span>${a.filter==='proteger'?'Segurança digital':a.category==='LÓGICA'?'Lógica':a.id==='sql'?'SQL':a.id.charAt(0).toUpperCase()+a.id.slice(1)}</section><section class="game-layout"><div class="game-title"><div><div class="eyebrow">${a.tag}<span class="story-tag">◷ ${a.time}</span></div><h1>${a.title}</h1><p id="story-text">${story}</p></div><button class="button secondary small" id="read-story"><span aria-hidden="true">♫</span> Ouvir história</button></div><div class="game-stage" id="game-stage">${stage}</div><div class="game-panel" id="game-panel">${panel}</div><aside class="learning-note"><span aria-hidden="true">✦</span><div><h3>Uma descoberta escondida na brincadeira</h3><p>${note}</p></div></aside></section>`;
   $('.game-title').insertAdjacentHTML('afterend', phaseNavigation(a));
   const readButton=$('#read-story');
-  if (!('speechSynthesis' in window)) { readButton.hidden=true; } else {readButton.onclick=()=>{ if(window.speechSynthesis.speaking){window.speechSynthesis.cancel();readButton.innerHTML='<span aria-hidden="true">♫</span> Ouvir história';return;} speech=new SpeechSynthesisUtterance($('#story-text').textContent);speech.lang='pt-BR';speech.rate=.9;speech.onend=()=>{if(readButton.isConnected)readButton.innerHTML='<span aria-hidden="true">♫</span> Ouvir história';};speech.onerror=()=>{if(readButton.isConnected){readButton.innerHTML='<span aria-hidden="true">♫</span> Ouvir história';toast('A voz não ficou disponível. Vamos ler com alguém?');}};window.speechSynthesis.speak(speech);readButton.innerHTML='<span aria-hidden="true">■</span> Parar leitura';}; }
+  if (!window.VozLocal) { readButton.hidden=true; } else { window.VozLocal.aoMudar(ok=>{ if(!readButton.isConnected) return false; readButton.hidden=!ok; }); const labelOuvir='<span aria-hidden="true">♫</span> Ouvir história'; readButton.onclick=()=>{ if(window.speechSynthesis.speaking){window.VozLocal.parar();readButton.innerHTML=labelOuvir;return;} speech=window.VozLocal.falar($('#story-text').textContent,{rate:.9,onend:()=>{if(readButton.isConnected)readButton.innerHTML=labelOuvir;},onerror:e=>{if(e&&(e.error==='interrupted'||e.error==='canceled'))return;if(readButton.isConnected){readButton.innerHTML=labelOuvir;toast('A voz não ficou disponível. Vamos ler com alguém?');}}}); if(speech)readButton.innerHTML='<span aria-hidden="true">■</span> Parar leitura'; }; }
 }
 const nextLinks = () => phaseNextLinks();
 function scratchGame(a) { phasePathGame(a); }

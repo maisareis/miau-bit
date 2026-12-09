@@ -8,9 +8,9 @@
     document.querySelectorAll('[data-phase]').forEach(button=>button.onclick=()=>onSelect(Number(button.dataset.phase)));
   }
   function readGoal(){
-    const button=document.getElementById('read-goal');if(!('speechSynthesis' in window)){button.hidden=true;return;}
-    button.onclick=()=>{speechSynthesis.cancel();const text=document.getElementById('goal').textContent;const voice=new SpeechSynthesisUtterance(text);voice.lang='pt-BR';voice.rate=.9;speechSynthesis.speak(voice);};
-    window.addEventListener('pagehide',()=>speechSynthesis.cancel());
+    const button=document.getElementById('read-goal');if(!window.VozLocal){button.hidden=true;return;}window.VozLocal.aoMudar(ok=>{if(!button.isConnected)return false;button.hidden=!ok;});
+    button.onclick=()=>{window.VozLocal.parar();window.VozLocal.falar(document.getElementById('goal').textContent,{rate:.9});};
+    window.addEventListener('pagehide',()=>{if(window.VozLocal)window.VozLocal.parar();});
   }
   window.QuintalUI={read,save,phases,readGoal};
 })();

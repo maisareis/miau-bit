@@ -7,6 +7,8 @@
   const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
   const idOK = value => typeof value === 'string' && /^[a-z][a-z0-9-]{0,47}$/.test(value) && !forbidden.has(value);
   const numberKeys = {
+    'miau-bit-kart-modelo': [0,2], 'miau-bit-kart-primeiro': [0,1],
+    'miau-bit-kart-cor': [0,2], 'miau-bit-kart-roda': [0,2],
     'miau-bit-journey-party-v1': [0, 4], 'miau-bit-journey-party-v2': [0, 4],
     'miau-bit-aventura-mundo': [1, 10], 'miau-bit-dimensao-fragmentos-v1': [0, 3],
     'miau-bit-coracao-dimensoes-fases-v1': [1, 5],
@@ -20,6 +22,7 @@
     'miau-bit-guardiao-das-dimensoes', 'miau-bit-floresta-luzes-offline-vitoria']);
   for (let n = 1; n <= 10; n++) {
     numberKeys['miau-bit-aventura-mundo' + n] = [1, 5];
+    for (let l = 1; l <= 5; l++) flagKeys.add('miau-bit-kart-bonus-'+n+'-'+l);
     flagKeys.add('miau-bit-aventura-mundo' + n + '-completo');
   }
   for (let n = 1; n <= 5; n++) flagKeys.add('miau-bit-dimensao-3d-fase-' + n + '-concluida');
@@ -95,7 +98,8 @@
         const joined = Object.assign(Object.create(null), a);
         for (const [id, value] of Object.entries(b)) joined[id] = type === 'race' ? !!joined[id] || value : Math.max(joined[id] || 0, value);
         merged[key] = JSON.stringify(joined);
-      } else if (type === 'number') merged[key] = String(Math.max(a, b));
+      } else if (key.startsWith('miau-bit-kart-') && type === 'number') merged[key] = String(b);
+      else if (type === 'number') merged[key] = String(Math.max(a, b));
       // Existing completion flags and character choices keep their exact values.
     }
     return {incoming, current, merged, before: summary(current), after: summary(merged)};

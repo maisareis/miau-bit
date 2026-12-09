@@ -42,9 +42,16 @@ As condições de uso estão em [autoria.html](autoria.html), e o aviso de direi
 
 As licenças das fontes e de outros materiais de terceiros estão na pasta `licenses/`.
 
+## Atualização — 09/12/2026
+
+- Episódios: 20 vídeos, um por playlist do canal, com miniaturas locais e texto alternativo; novo filtro "Descobertas no Quintal".
+- Leitura em voz alta: passa a usar somente vozes do próprio aparelho (`voz-local.js`). Se o aparelho não tiver voz local em português, o botão de leitura não aparece. Nenhum texto é enviado pela internet.
+- O jogo "Conexão Secreta" foi retirado do portal.
+- Cache do aplicativo atualizado (`v32`).
+
 ## Atualização de episódios e miniaturas — 27/11/2026
 
-A seção Episódios reúne os nove vídeos publicados, com miniaturas locais e links conferidos no canal Miau & Bit. Os cartões do Farol das Nuvens, Circuito do Bit e Travessia da Luma seguem as ilustrações e o acabamento dos demais jogos.
+A seção Episódios reúne os vídeos das playlists do canal Miau & Bit (Guardiões do Mundo Digital, Pequenos Programadores e Descobertas no Quintal), com miniaturas locais. Os cartões do Farol das Nuvens, Circuito do Bit e Travessia da Luma seguem as ilustrações e o acabamento dos demais jogos.
 
 Publique na mesma pasta e domínio, substituindo os arquivos e mantendo a estrutura das pastas. Esta atualização mantém os identificadores dos jogos e as chaves de armazenamento existentes: estrelas, fases e progresso continuam salvos no mesmo navegador e aparelho. Abra com internet para receber a nova versão.
 

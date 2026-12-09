@@ -1,7 +1,15 @@
 'use strict';
 const CACHE_PREFIX = 'miau-bit-pwa-';
-const CACHE_NAME = 'miau-bit-pwa-sem-contador-20261203-v17';
+const CACHE_NAME = 'miau-bit-pwa-sem-contador-20261209-v32';
 const APP_FILES = [
+  "assets/miniatura-RPPbrproK3c.jpg",
+  "assets/miniatura-L3lKgowSqNU.jpg",
+  "assets/miniatura--jmbNU9rNGc.jpg",
+  "assets/miniatura-RxtwVT9vsNM.jpg",
+  "assets/miniatura-t-gS0YI6ssY.jpg",
+  "assets/miniatura-rggfEaKK4Dc.jpg",
+
+  "assets/episodio-brinquedos.jpg",
   "novos-jogos/missoes.js",
   "novos-jogos/missoes.css",
   "novos-jogos/perfis-espelhados.html",
@@ -39,6 +47,10 @@ const APP_FILES = [
   "assets/episodio-presente.jpg",
 
   "grande-aventura/corrida-acesso.js",
+  "grande-aventura/karts.js",
+  "grande-aventura/oficina.html",
+  "grande-aventura/oficina.css",
+  "grande-aventura/oficina.js",
   "corrida-das-dimensoes/index.html",
   "corrida-das-dimensoes/jogo3d.js",
   "corrida-das-dimensoes/manifest.webmanifest",
@@ -73,9 +85,6 @@ const APP_FILES = [
   "grande-aventura/dimensao-3d.html",
   "grande-aventura/dimensao-3d.js",
   "grande-aventura/musica-coracao.js",
-  "grande-aventura/conexao-secreta.html",
-  "grande-aventura/conexao-secreta.css",
-  "grande-aventura/conexao-secreta.js",
   "grande-aventura/glitch.html",
   "grande-aventura/glitch.css",
   "grande-aventura/glitch.js",
@@ -87,6 +96,7 @@ const APP_FILES = [
   "licenses/dejavu-copyright.txt",
   "./",
   "app.js",
+  "voz-local.js",
   "journey.js",
   "expansion.js",
   "expansion.css",

@@ -205,7 +205,7 @@ function openMission(s){
     if(entered.length===target.length){
      if(entered.every((x,i)=>x===target[i])){
       s.on=true;missionSolved++;updateMissionHUD();tone(880,.22,'triangle');missionOpen=false;missionPending=null;missionBox.hidden=true;
-      message('🤖 Programa executado! Circuito ativado.');
+      message('🤖 Bit seguiu seus comandos! Missão cumprida.');
      }else{
       entered=[];preview.textContent='Seus comandos: (vazio)';
       document.querySelector('#missionFeedback').textContent='🔧 O Bit não chegou lá. Ajuste os comandos e tente de novo!';
@@ -280,8 +280,11 @@ function startMusic(){stopMusic();musicStep=0;if(muted||!playing)return;
 }
 function message(s){notice=s;noticeFrames=170;}
 function renderMap(){document.querySelectorAll('[data-level]').forEach(b=>{let n=Number(b.dataset.level),limit=progress[world];b.disabled=n>limit;b.textContent=(n>limit?'🔒 ':'🌟 ')+`${world}-${n} · ${currentNames()[n]}`+(n===5?' 👾':'');});}
-function showMap(){document.querySelector('#nextLevel').hidden=true;stopMusic();stopPortal();choose.hidden=true;kingdom.hidden=true;gameSection.hidden=false;playing=false;overlay.hidden=false;overlay.querySelector('h2').textContent=worldTitle();overlay.querySelector('p').textContent=world>=6?'Explore o cenário, colete os itens e ative os mecanismos para abrir a saída.':'Colete os itens, resolva os desafios de lógica e chegue ao final!';document.querySelector('#map').hidden=false;startBtn.hidden=true;renderMap();}
-function reset(showQuestion=true){document.querySelector('#nextLevel').hidden=true;stopMusic();stopPortal();choose.hidden=true;kingdom.hidden=true;gameSection.hidden=false;const cfg=currentConfigs()[level];const special=[...(cfg.moving||[]),...(cfg.vanish||[])];
+function showMap(){document.querySelector('#workshopPrize').hidden=true;document.querySelector('#nextLevel').hidden=true;stopMusic();stopPortal();choose.hidden=true;kingdom.hidden=true;gameSection.hidden=false;playing=false;overlay.hidden=false;overlay.querySelector('h2').textContent=worldTitle();overlay.querySelector('p').textContent=world>=6?'Explore o cenário, colete os itens e ative os mecanismos para abrir a saída.':'Colete os itens, resolva os desafios de lógica e chegue ao final!';document.querySelector('#map').hidden=false;startBtn.hidden=true;renderMap();}
+let bonusGear = null;
+function reset(showQuestion=true){
+ document.querySelector('#workshopPrize').hidden=true;
+document.querySelector('#nextLevel').hidden=true;stopMusic();stopPortal();choose.hidden=true;kingdom.hidden=true;gameSection.hidden=false;const cfg=currentConfigs()[level];const special=[...(cfg.moving||[]),...(cfg.vanish||[])];
 const staticPlatforms=base.concat(cfg.extras).filter(p=>{
  if(p.y>=460)return true; // ground remains untouched
  return !special.some(q=>{
@@ -292,6 +295,9 @@ const staticPlatforms=base.concat(cfg.extras).filter(p=>{
   return p.x<xMax&&p.x+p.w>xMin&&p.y<yMax+18&&p.y+p.h>yMin-18;
  });
 });
+const ledges=staticPlatforms.filter(p=>p.y<400 && p.x>300 && p.x<2450);
+const perch=ledges[(world+level-2)%ledges.length] || base[5];
+bonusGear={x:perch.x+perch.w/2,y:perch.y-96,got:!!Oficina.number('bonus-'+world+'-'+level,1)};
 platforms=staticPlatforms.map(p=>({...p}));if(cfg.moving)platforms.push(...cfg.moving.map(p=>({...p,moving:true,originX:p.x,originY:p.y})));if(cfg.vanish)platforms.push(...cfg.vanish.map(p=>({...p,vanish:true})));drones=(cfg.drones||[]).map(d=>({...d}));laserTraps=(cfg.lasers||[]).map(d=>({...d}));elapsed=0;if(cfg.bridge)platforms.push({x:2090,y:465,w:90,h:75,conditional:true});player={x:55,y:370,w:38,h:47,vx:0,vy:0,ground:false,spawnX:55,spawnY:370};coins=cfg.coins.map((x,i)=>({x,y:[322,272,307,247,317,252,312,317][i],got:false}));spikes=cfg.spikes.map(x=>({x,y:440,w:42}));switches=(cfg.switches&&cfg.switches.length?cfg.switches:[{x:350,y:315},{x:1260,y:420},{x:1950,y:310}].slice(0,missionCount())).map((s,i)=>({...s,on:false,index:i}));score=0;lives=3;camera=0;invuln=0;notice='';previousJump=false;missionOpen=false;missionPending=null;missionSolved=0;missionRequired=1;missionBox.hidden=true;updateMissionHUD();playing=true;overlay.hidden=true;document.querySelector('#score').textContent=0;document.querySelector('#goal').textContent=coins.length;document.querySelector('#lives').textContent=lives;document.querySelector('#stageLabel').textContent=`Fase ${world}-${level} · ${currentNames()[level]}`;message('🌟 Prepare-se para a aventura!');if(showQuestion){tone(523,.15);startMusic();openMission({on:false});}else{playing=false;missionBox.hidden=true;}}
 function finish(win){
  playing=false;stopMusic();overlay.hidden=false;
@@ -302,18 +308,43 @@ function finish(win){
  next.hidden=!win;
  next.textContent=world===5&&level===5?'👾 Enfrentar o Glitch':level===5?'🌍 Ir para o próximo mundo':'➡️ Próxima fase';
  
- if(win){progress[world]=Math.max(progress[world],Math.min(5,level+1));
+ if(win){const before=Oficina.stats();progress[world]=Math.max(progress[world],Math.min(5,level+1));
   if(level===5)worldUnlocked=Math.max(worldUnlocked,Math.min(10,world+1));
   try{localStorage.setItem('miau-bit-aventura-mundo'+world,String(progress[world]));
    if(level===5)localStorage.setItem('miau-bit-aventura-mundo'+world+'-completo','sim');
   }catch(e){}
+  const after=Oficina.stats();
+  window.dispatchEvent(new Event('fase-concluida'));
+  if(after.phases>before.phases) {
+    const summary=overlay.querySelector('p');
+    summary.textContent += ' +8 engrenagens para a oficina!';
+    if(before.phases<10 && after.phases>=10) summary.textContent='Grande Prêmio liberado! Escolha seu primeiro kart na oficina do Miau.';
+    document.querySelector('#workshopPrize').hidden=after.phases<10;
+  }
   updateWorldAccess();[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.22,'triangle',.035),i*150));
  }else tone(180,.4,'sawtooth');renderMap();
 }
 function hurt(){if(invuln>0||!playing)return;lives--;document.querySelector('#lives').textContent=lives;tone(175,.28,'sawtooth');if(lives<=0){finish(false);return;}invuln=95;player.x=player.spawnX;player.y=player.spawnY;player.vx=player.vy=0;}
 function update(dt){if(!playing||missionOpen)return;const sc=Math.min(dt/16.67,2);elapsed+=dt;const cfg=currentConfigs()[level];for(const p of platforms){if(p.moving){const t=elapsed/1000*p.speed;p.x=p.originX+(p.axis==='x'?Math.sin(t)*p.amp:0);p.y=p.originY+(p.axis==='y'?Math.sin(t)*p.amp:0)}}invuln=Math.max(0,invuln-sc);noticeFrames=Math.max(0,noticeFrames-sc);player.vx=(Number(keys.right)-Number(keys.left))*5.1;for(const belt of (cfg.conveyors||[]))if(player.ground&&player.x>belt.x&&player.x<belt.x+belt.w)player.vx+=belt.push;player.x=Math.max(0,Math.min(2762,player.x+player.vx*sc));if(keys.jump&&!previousJump&&player.ground){player.vy=-13.5;player.ground=false;tone(470,.11,'square',.017)}previousJump=keys.jump;const bottom=player.y+player.h;player.vy+=.64*sc;player.y+=player.vy*sc;player.ground=false;for(const p of platforms){if(p.conditional&&!switches.every(s=>s.on))continue;if(p.vanish&&Math.sin(elapsed/(p.period||220)*Math.PI)<-.1)continue;if(player.vy>=0&&bottom<=p.y+9&&player.y+player.h>=p.y&&player.x+player.w>p.x&&player.x<p.x+p.w){player.y=p.y-player.h;player.vy=0;player.ground=true;}}
+if(bonusGear && !bonusGear.got && Math.abs(player.x+19-bonusGear.x)<32 && Math.abs(player.y+23-bonusGear.y)<36){
+ bonusGear.got=true;
+ if(Oficina.save('bonus-'+world+'-'+level,1)){
+   tone(1030,.22);message('⭐ +4 engrenagens para a oficina!');
+ }
+}
 if(player.y>H+90)hurt();for(const d of drones){const dx=d.x+Math.sin(elapsed/1000*d.speed)*d.range;if(Math.abs(player.x+19-dx)<28&&Math.abs(player.y+23-d.y)<32)hurt();}for(const laser of laserTraps){if(Math.sin(elapsed/laser.period)>0.3&&Math.abs(player.x+19-laser.x)<14&&player.y+player.h>laser.y)hurt();}for(const s of spikes)if(player.x+player.w>s.x+7&&player.x<s.x+s.w-7&&player.y+player.h>s.y+8&&player.y<s.y+25)hurt();for(const c of coins){if(!c.got&&Math.abs(player.x+19-c.x)<31&&Math.abs(player.y+23-c.y)<37){c.got=true;score++;document.querySelector('#score').textContent=score;tone(650+score*50,.15);}}
-for(const s of switches){if(missionOpen)break;if(s.on)continue;if(Math.abs(player.x+19-s.x)<35&&Math.abs(player.y+23-s.y)<50){if(currentConfigs()[level].ordered&&switches.slice(0,s.index).some(q=>!q.on)){message('🔢 Siga a sequência: 1 → 2 → 3!');continue;}{s.on=true;tone(850,.2);message(currentConfigs()[level].ordered?"✨ Circuito ativado na ordem correta!":"✨ Mecanismo ativado! Continue explorando.");}}}
+for(const s of switches){if(missionOpen)break;if(s.on)continue;if(Math.abs(player.x+19-s.x)<35&&Math.abs(player.y+23-s.y)<50){if(currentConfigs()[level].ordered&&switches.slice(0,s.index).some(q=>!q.on)){message('🔢 Siga a sequência: 1 → 2 → 3!');continue;}{s.on=true;tone(850,.2);if (world === 1 && level === 4) {
+ const pistas = [
+  '🔎 Pista 1 de 3: marcas de rodas! Para onde elas vão?',
+  '🔎 Pista 2 de 3: as marcas levam até uma máquina.',
+  '🔎 Pista 3 de 3: a marca do Glitch! É aqui que ele está!'
+ ];
+ message(pistas[s.index]);
+} else if (cfg.ordered) {
+ message(`✨ Você encontrou o número ${s.index + 1}! (${s.index + 1}/${switches.length})`);
+} else {
+ message('✨ Mecanismo ativado! Continue explorando.');
+}}}}
 if(player.x>1600&&player.spawnX<1600){player.spawnX=1640;player.spawnY=390;message('🚩 Checkpoint ativado!');}
 if(player.x>2650){if(score===coins.length&&switches.every(s=>s.on))finish(true);else if(noticeFrames<40)message(`Faltam ${coins.length-score} ${world===2?'chaves':world===3?'circuitos':world===4?'cristais':world===5||world===10?'escudos':world===8?'conexões':world===9?'arquivos':world===7?'sementes':'engrenagens'} e ${switches.filter(s=>!s.on).length} mecanismos!`);}
 camera=Math.max(0,Math.min(1840,player.x-W*.32));}
@@ -490,6 +521,23 @@ function draw(){
   polygon([[s.x,s.y+25],[s.x+21,s.y-7],[s.x+42,s.y+25]],'#e66f83');
   polygon([[s.x+21,s.y-7],[s.x+42,s.y+25],[s.x+26,s.y+22]],'#aa4b6c');
   polygon([[s.x+5,s.y+22],[s.x+21,s.y-7],[s.x+18,s.y+21]],'#ffb7bc');
+ }
+ if(bonusGear && !bonusGear.got){
+  const y=bonusGear.y+Math.sin(t/270)*3;
+  const x=bonusGear.x;
+  ctx.save();
+  ctx.shadowBlur=8;ctx.shadowColor='#b38cff';
+  ctx.beginPath();
+  for(let i=0;i<10;i++){
+   const angle=i*Math.PI/5-Math.PI/2, radius=i%2?15:29;
+   const px=x+radius*Math.cos(angle), py=y+radius*Math.sin(angle);
+   if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+  }
+  ctx.closePath();ctx.fillStyle='#6427a8';ctx.fill();ctx.shadowBlur=0;
+  ctx.strokeStyle='#fff3ff';ctx.lineWidth=2;ctx.stroke();
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';
+  ctx.font='bold 18px system-ui';ctx.fillText('+4',x,y+1);
+  ctx.restore();
  }
  for(const c of coins){
   if(c.got)continue;
