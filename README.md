@@ -44,7 +44,7 @@ As licenças das fontes e de outros materiais de terceiros estão na pasta `lice
 
 ## Atualização — 09/12/2026
 
-- Episódios: 20 vídeos, um por playlist do canal, com miniaturas locais e texto alternativo; novo filtro "Descobertas no Quintal".
+- Episódios: todos os vídeos das três playlists do canal, com miniaturas locais e texto alternativo; novo filtro "Descobertas no Quintal". Vídeos fora das playlists não aparecem no portal.
 - Leitura em voz alta: passa a usar somente vozes do próprio aparelho (`voz-local.js`). Se o aparelho não tiver voz local em português, o botão de leitura não aparece. Nenhum texto é enviado pela internet.
 - O jogo "Conexão Secreta" foi retirado do portal.
 - Cache do aplicativo atualizado (`v32`).

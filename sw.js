@@ -3,6 +3,7 @@ const CACHE_PREFIX = 'miau-bit-pwa-';
 const CACHE_NAME = 'miau-bit-pwa-sem-contador-20261209-v32';
 const APP_FILES = [
   "assets/miniatura-RPPbrproK3c.jpg",
+  "assets/miniatura-E0X3tGRNokc.jpg",
   "assets/miniatura-L3lKgowSqNU.jpg",
   "assets/miniatura--jmbNU9rNGc.jpg",
   "assets/miniatura-RxtwVT9vsNM.jpg",

@@ -198,6 +198,15 @@ const newEpisodes = [
     "description": "Tico quer ver o jardim crescer depressa. No quintal, ele descobre que cuidar também é saber esperar."
   },
   {
+    "title": "Bit e a Banda Desafinada",
+    "series": "PEQUENOS PROGRAMADORES · PROGRAMAÇÃO POR EVENTOS",
+    "duration": "45 s",
+    "url": "https://youtu.be/E0X3tGRNokc",
+    "image": "assets/miniatura-E0X3tGRNokc.jpg",
+    "alt": "Num quintal, Bit, o robô branco e azul, sorri ao lado de uma banda de instrumentos animados: uma lata com baquetas tocando tambor, um órgão antigo com mãos de metal e um par de pratos. Luma, a gatinha cinza de jardineira lilás, observa curiosa.",
+    "description": "Cada músico começa numa hora diferente. Luma tem uma ideia: e se uma luz avisasse quando é a vez de tocar?"
+  },
+  {
     "title": "A Noite em que os Brinquedos Acordaram",
     "series": "GUARDIÕES DO MUNDO DIGITAL",
     "url": "https://youtu.be/L3lKgowSqNU",
