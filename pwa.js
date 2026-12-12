@@ -7,6 +7,16 @@
   const updateMessage = document.getElementById('pwa-update-message');
   const standaloneQuery = window.matchMedia('(display-mode: standalone)');
   const isStandalone = () => standaloneQuery.matches || window.navigator.standalone === true;
+  // Lembra, só neste aparelho, que o app já foi instalado ou aberto como app.
+  // Assim o cartão "Leve o quintal com você!" não volta a aparecer numa aba do navegador.
+  // Nada é enviado para fora; se o armazenamento estiver bloqueado, tudo continua como antes.
+  const INSTALLED_KEY = 'miau-bit-pwa-instalado-v1';
+  function rememberInstall() {
+    try { window.localStorage.setItem(INSTALLED_KEY, '1'); } catch (_) {}
+  }
+  function installRemembered() {
+    try { return window.localStorage.getItem(INSTALLED_KEY) === '1'; } catch (_) { return false; }
+  }
   const isAppleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   let installPrompt = null;
@@ -39,8 +49,15 @@
 
   function updateInstalledState() {
     const installed = isStandalone() || installedHere;
+    if (installed) rememberInstall();
     installButton.hidden = installed;
-    document.querySelectorAll('[data-install-app],[data-install-section]').forEach(element => element.hidden = installed);
+    // O cartão da página inicial também some quando já sabemos que o app foi instalado neste aparelho.
+    // O botão da janela "Para quem cuida" continua disponível para quem desinstalou e quer instalar de novo.
+    const hideHomeCard = installed || installRemembered();
+    document.querySelectorAll('[data-install-app]').forEach(element => {
+      element.hidden = element.closest('[data-install-section]') ? hideHomeCard : installed;
+    });
+    document.querySelectorAll('[data-install-section]').forEach(element => element.hidden = hideHomeCard);
     if (installed) help.hidden = true;
   }
   function updateStatus() {
@@ -59,7 +76,9 @@
   }
   function showInstallHelp(button) {
     const output = installHelpFor(button) || help;
-    output.textContent = isAppleMobile
+    output.textContent = installRemembered()
+      ? 'O Miau & Bit já foi instalado neste aparelho. Procure o ícone na tela inicial ou na lista de aplicativos. Se você o removeu, abra o menu do navegador e procure Instalar aplicativo.'
+      : isAppleMobile
       ? 'No iPhone ou iPad, abra o menu Compartilhar do navegador e escolha Adicionar à Tela de Início. Se aparecer a opção Abrir como App da Web, mantenha-a ativada.'
       : 'Abra o menu do navegador e procure Instalar aplicativo ou Adicionar à tela inicial. No computador, procure também o ícone de instalação na barra de endereço. A opção depende do navegador.';
     output.hidden = false;
