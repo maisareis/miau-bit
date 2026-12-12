@@ -1,8 +1,11 @@
 /* Os novos jogos usam os mesmos cartões e ilustrações vetoriais do quintal. */
 .novas-aventuras-section{padding-top:47px;padding-bottom:63px}
-.novas-aventuras-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}
+.novas-aventuras-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:19px}
 .nova-aventura-arte.farol{background:#dbeade}
 .nova-aventura-arte.circuito{background:#f6deb0}
 .nova-aventura-arte.travessia{background:#e4dff0}
 @media(max-width:1000px){.novas-aventuras-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.novas-aventuras-grid{grid-template-columns:1fr}}
+.nova-aventura-arte.robos{background:#cfe8f3}
+
+.novas-aventuras-section + #standalone-adventures .new-games-section{margin-top:0}

@@ -47,6 +47,7 @@ As licenças das fontes e de outros materiais de terceiros estão na pasta `lice
 - Episódios: todos os vídeos das três playlists do canal, com miniaturas locais e texto alternativo; novo filtro "Descobertas no Quintal". Vídeos fora das playlists não aparecem no portal.
 - Leitura em voz alta: passa a usar somente vozes do próprio aparelho (`voz-local.js`). Se o aparelho não tiver voz local em português, o botão de leitura não aparece. Nenhum texto é enviado pela internet.
 - O jogo "Conexão Secreta" foi retirado do portal.
+- Novo jogo em `novas-aventuras/planeta-dos-robos/`: "A Aventura dos Robôs" (3 zonas de lógica e segurança, sem tempo, sem texto livre, tudo local). Guarda só a melhor pontuação deste aparelho (`miau-bit-planeta-robos-*`), incluída na exportação de conquistas.
 - Cache do aplicativo atualizado (`v32`).
 
 ## Atualização de episódios e miniaturas — 27/11/2026

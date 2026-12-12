@@ -618,3 +618,5 @@ startBtn.addEventListener('click',reset);document.querySelector('#mapBtn').addEv
 function bind(id,key){const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true;el.setPointerCapture(e.pointerId)});for(const ev of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(ev,()=>keys[key]=false)}bind('left','left');bind('right','right');bind('jump','jump');const mapping={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'jump',Space:'jump',KeyW:'jump'};window.addEventListener('keydown',e=>{const k=mapping[e.code];if(k){e.preventDefault();keys[k]=true}});window.addEventListener('keyup',e=>{const k=mapping[e.code];if(k){e.preventDefault();keys[k]=false}});window.addEventListener('blur',()=>{keys.left=keys.right=keys.jump=false});reset(false);showChoose();updateWorldAccess();
 try{if(new URLSearchParams(location.search).get('world')==='6'&&localStorage.getItem('miau-bit-intermundo-glitch-completo')==='sim'){world=6;showMap();}}catch(e){}
 requestAnimationFrame(frame);
+
+if (location.hash === '#reino') showKingdom();

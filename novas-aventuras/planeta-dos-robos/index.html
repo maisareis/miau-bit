@@ -1,0 +1,121 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#122d48"><title>A Aventura dos Robôs · Miau &amp; Bit</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:linear-gradient(#122d48,#215e6b);min-height:100vh;font:600 17px/1.4 system-ui,sans-serif;color:#fff}
+header{text-align:center;padding:13px 14px 4px}
+h1{margin:6px 0;font-size:clamp(24px,5vw,36px)}h2{margin:0 0 4px;font-size:22px}
+p{margin:6px 0}main{max-width:720px;margin:0 auto;padding:0 14px 40px}
+button,a.btn{font:800 17px system-ui,sans-serif;border:0;border-radius:14px;padding:12px 18px;min-height:48px;background:#ffe28b;color:#173f44;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:disabled{opacity:.55;cursor:not-allowed}
+button:focus-visible,a:focus-visible,h2:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.portal-nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.portal-nav a{color:#ffe28b;min-height:44px;display:inline-flex;align-items:center}
+.painel{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px}
+.luz{flex:1 1 130px;max-width:200px;text-align:center;padding:10px;border-radius:16px;background:#0c263e;border:4px solid #ff9d9d}
+.luz b{display:block;font-size:30px;line-height:1.1}.luz small{color:#d7ecec;font-size:14px}
+.luz.a{border-color:#ffe28b}.luz.g{border-color:#8af0b0;background:#12392f}
+#pstatus{text-align:center;color:#ffe28b;margin:2px 0 12px}
+section.cena{background:#0c263e;border:3px solid #85ecde;border-radius:22px;padding:16px}
+.slots{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}
+.slot,.carta{width:100%;justify-content:flex-start;text-align:left}
+.slot{background:#e9f7f5}.slot.vazio{background:#1b4258;color:#cfe;border:2px dashed #85ecde}
+.slot.errada{outline:3px dashed #ff9d9d}
+.pool{display:grid;gap:8px;margin:10px 0}.carta{background:#ffe28b}
+.go{background:#8af0b0;margin-top:6px}
+.prog{background:#16384f;border:3px solid #4b7389;border-radius:16px;padding:10px 12px;margin:8px 0;display:grid;gap:6px}
+.prog.bom{border-color:#8af0b0}.prog.mau{border-color:#ff9d9d;animation:piscar .4s 4}
+.prog .orig{color:#cfe;font-size:15px}.linha{display:flex;gap:8px;flex-wrap:wrap}.linha button{flex:1 1 120px}
+.acusa{background:#ffc2c2}
+@keyframes piscar{50%{background:#5a2330}}@media(prefers-reduced-motion:reduce){.prog.mau{animation:none}}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.bit{display:flex;gap:12px;align-items:flex-start;background:#fff;color:#173f44;border-radius:18px;padding:12px 14px;margin:14px 0}
+.bit span{font-size:34px;line-height:1}.bit p{margin:0}
+.estrelas{font-size:34px;color:#ffe28b;margin:6px 0}
+</style>
+<header>
+<nav class="portal-nav" aria-label="Navegação dos jogos"><a href="../../index.html#inicio">← Início do portal</a><a href="../../index.html#aventuras">← Mais jogos</a></nav>
+<h1>🤖 A Aventura dos Robôs</h1>
+<p>O painel do Planeta dos Robôs ficou vermelho. Ajude Miau e Tico a descobrir o que aconteceu!</p>
+<p id="salvo" style="color:#cfe;font-size:15px" hidden></p>
+</header>
+<main>
+<section aria-label="Painel central do planeta"><div class="painel" id="painel"></div><p id="pstatus"></p></section>
+<section class="cena" aria-labelledby="ztitulo">
+<h2 id="ztitulo" tabindex="-1"></h2><p id="zpista"></p><div id="area"></div>
+<div class="acoes" id="acoes"><button type="button" id="dica">💡 Dica</button><button type="button" id="reiniciar">↺ Recomeçar esta zona</button><span id="ndicas" style="align-self:center;color:#cfe;font-size:15px"></span></div>
+</section>
+<div class="bit" role="status" aria-live="polite"><span aria-hidden="true">🤖</span><p id="fala"></p></div>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const K1='miau-bit-planeta-robos-v1',K2='miau-bit-planeta-robos-estrelas-v1';
+const ler=k=>{try{const n=parseInt(localStorage.getItem(k),10);return n>=0&&n<=3?n:0}catch(e){return 0}};
+const gravar=(k,v)=>{try{if(v>ler(k))localStorage.setItem(k,String(v))}catch(e){}};
+const Z=[
+{nome:'Oficina de Entregas',tipo:'ordem',slots:4,
+ pista:'Algo chegou ao planeta e bagunçou tudo. Toque nas cartas na ordem em que as coisas aconteceram.',
+ cartas:[['a','Chegou um pacote de presente 🎁'],['b','O robô clicou sem perguntar'],['c','O programa estranho foi instalado'],['d','As luzes do planeta enlouqueceram']],
+ certa:['a','b','c','d'],erro:'Hmm, assim a história não faz sentido. Vamos tentar de novo?',
+ ok:'Isso mesmo! Foi assim que a bagunça começou.',
+ dicas:['Pense: primeiro o pacote precisa chegar.','Depois do clique, o programa é instalado. E só então as luzes enlouquecem.']},
+{nome:'Sala dos Programas',tipo:'testar',
+ pista:'Um destes programas é o culpado. Teste um de cada vez, olhe de onde ele veio e toque em “É este!” quando descobrir.',
+ progs:[['Relógio do Planeta','a oficina do Miau',0,'Tudo certo: o painel continua calmo.'],['Rádio das Estrelas','a oficina do Miau',0,'Tudo certo: a música toca e as luzes ficam calmas.'],['Regador Automático','a engenheira do planeta',0,'Tudo certo: as plantas ganham água.'],['Presente Grátis','remetente desconhecido',1,'As luzes piscam sem parar! Quem mandou este programa?']],
+ erro:'Esse programa funciona bem e sabemos de onde veio. Teste os outros!',
+ ok:'Achamos! Programas confiáveis vêm de quem a gente conhece. Na dúvida, pergunte a um adulto de confiança.',
+ dicas:['Teste um programa de cada vez e observe o painel.','Olhe a etiqueta “Veio de”. Qual vem de alguém que ninguém conhece?']},
+{nome:'Terminal Central',tipo:'ordem',slots:3,
+ pista:'Hora de consertar! Escolha os 3 comandos certos, na ordem certa. Cuidado: uma carta não serve.',
+ cartas:[['p','Pedir ajuda à engenheira do planeta'],['x','Instalar mais um presente'],['r','Reiniciar com a versão segura'],['d','Desligar o programa estranho']],
+ certa:['d','p','r'],erro:'Quase! Pense em qual comando vem primeiro.',
+ ok:'Painel todo verde! Vocês salvaram o Planeta dos Robôs.',
+ dicas:['Primeiro pare a bagunça, depois chame quem entende.','Só reinicie depois de desligar o programa estranho e pedir ajuda.']}
+];
+let z=0,sel=[],marc=[],dicas=0,dz=0,prov=-1,testados=new Set(),msg='',ordemP=[];
+const txt=id=>{for(const c of Z[z].cartas)if(c[0]===id)return c[1]};
+const fala=t=>{$('fala').textContent=t};
+function embaralhar(){ordemP=Z[1].progs.map((_,i)=>i);for(let i=ordemP.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ordemP[i],ordemP[j]]=[ordemP[j],ordemP[i]]}}
+function luzes(){const p=$('painel');p.replaceChildren();
+ Z.forEach((zn,i)=>{const e=i<z?'g':(i===z&&z<3?'a':'r');const l=h('div','luz '+e);
+  l.append(h('b',null,e==='g'?'✓':e==='a'?'•':'✕'),h('small',null,zn.nome));
+  l.setAttribute('role','img');l.setAttribute('aria-label',zn.nome+': '+(e==='g'?'verde, consertada':e==='a'?'em andamento':'vermelha'));p.append(l)});
+ const f=3-z;$('pstatus').textContent=z>=3?'Painel central: tudo verde! ✅':'Painel central: vermelho. '+f+(f>1?' luzes':' luz')+' para consertar.'}
+function ordem(zn,foco){const a=$('area');a.replaceChildren();const ol=h('ol','slots');
+ for(let i=0;i<zn.slots;i++){const id=sel[i],li=h('li'),errada=marc.includes(i);let b;
+  if(id){b=h('button','slot'+(errada?' errada':''),(errada?'✕ ':(i+1)+'º  ')+txt(id));b.setAttribute('aria-label',(i+1)+'º lugar: '+txt(id)+(errada?', fora do lugar':'')+'. Toque para tirar.');b.onclick=()=>{sel.splice(i,1);marc=[];desenhar(1)}}
+  else{b=h('button','slot vazio',(i+1)+'º lugar');b.disabled=true}
+  b.type='button';li.append(b);ol.append(li)}
+ const pool=h('div','pool');zn.cartas.filter(c=>!sel.includes(c[0])).forEach(c=>{const b=h('button','carta',c[1]);b.type='button';b.disabled=sel.length>=zn.slots;b.onclick=()=>{sel.push(c[0]);marc=[];desenhar(1)};pool.append(b)});
+ const go=h('button','go','Conferir ✓');go.type='button';go.disabled=sel.length<zn.slots;go.onclick=conferir;
+ a.append(ol,pool,go);if(foco){(a.querySelector(sel.length>=zn.slots?'.go':'.carta')||go).focus({preventScroll:true})}}
+function conferir(){const zn=Z[z];if(zn.certa.every((id,i)=>sel[i]===id))return acerto();
+ const n=zn.certa.filter((id,i)=>sel[i]===id).length;marc=sel.map((id,i)=>id===zn.certa[i]?-1:i).filter(i=>i>=0);
+ fala(zn.erro+' '+n+' de '+zn.slots+' cartas já estão no lugar certo.');desenhar()}
+function testar(zn,foco){const a=$('area');a.replaceChildren();const res=h('p',null,msg||'Escolha um programa e toque em “Testar”.');res.setAttribute('role','status');a.append(res);
+ ordemP.forEach(i=>{const p=zn.progs[i],c=h('div','prog'+(prov===i?(p[2]?' mau':' bom'):''));
+  c.append(h('strong',null,p[0]),h('span','orig','Veio de: '+p[1]));const l=h('div','linha');
+  const t=h('button',null,'Testar');t.type='button';t.onclick=()=>{prov=i;testados.add(i);msg=p[0]+': '+p[3];desenhar(1)};
+  const e=h('button','acusa','É este!');e.type='button';e.disabled=!testados.has(i);e.onclick=()=>{if(p[2])acerto();else{msg='';fala(zn.erro);desenhar()}};
+  l.append(t,e);c.append(l);a.append(c)});
+ if(foco)a.querySelector('.bom button,.mau button,.prog button')?.focus({preventScroll:true})}
+function desenhar(foco){const zn=Z[z];$('zpista').textContent=zn.pista;$('ndicas').textContent=dicas?'Dicas usadas: '+dicas:'';
+ zn.tipo==='ordem'?ordem(zn,foco):testar(zn,foco)}
+function reset(){sel=[];marc=[];dz=0;prov=-1;testados=new Set();msg='';if(z===1)embaralhar()}
+function acerto(){const ok=Z[z].ok;z++;gravar(K1,z);reset();luzes();
+ if(z>=3)return fim(ok);
+ fala(ok+' Uma luz ficou verde!');$('ztitulo').textContent='Zona '+(z+1)+': '+Z[z].nome;desenhar();$('ztitulo').focus()}
+function fim(ok){const e=dicas===0?3:dicas<=2?2:1;gravar(K2,e);const a=$('area');a.replaceChildren();
+ $('ztitulo').textContent='Missão cumprida!';$('zpista').textContent='';$('ndicas').textContent='';$('acoes').hidden=true;
+ const s=h('div','estrelas','★'.repeat(e)+'☆'.repeat(3-e));s.setAttribute('role','img');s.setAttribute('aria-label',e+' de 3 estrelas');
+ const novo=h('button',null,'Jogar de novo');novo.type='button';novo.onclick=()=>{z=0;dicas=0;reset();$('acoes').hidden=false;inicio()};
+ const mais=h('a','btn','Mais jogos');mais.href='../../index.html#aventuras';mais.style.marginLeft='8px';
+ a.append(s,h('p',null,'Antes de instalar um programa, confira de onde ele veio e peça ajuda a um adulto de confiança!'),novo,mais);
+ fala(ok+' Antes de instalar, confira de onde veio e peça ajuda a um adulto de confiança!');$('ztitulo').focus();salvo()}
+function salvo(){const e=ler(K2),p=$('salvo');if(e>0){p.hidden=false;p.textContent='Sua melhor missão: '+'★'.repeat(e)+'☆'.repeat(3-e)}}
+function inicio(){luzes();$('ztitulo').textContent='Zona 1: '+Z[0].nome;fala('Oi! Eu sou o Bit. O painel do planeta ficou vermelho. Vamos descobrir o que aconteceu?');desenhar()}
+$('dica').onclick=()=>{const d=Z[z].dicas;dicas++;fala('Dica: '+d[Math.min(dz,d.length-1)]);dz++;$('ndicas').textContent='Dicas usadas: '+dicas};
+$('reiniciar').onclick=()=>{reset();fala('Tudo bem, vamos recomeçar esta zona!');desenhar(1)};
+embaralhar();salvo();inicio();
+})();
+</script>

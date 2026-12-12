@@ -7,6 +7,7 @@
   const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
   const idOK = value => typeof value === 'string' && /^[a-z][a-z0-9-]{0,47}$/.test(value) && !forbidden.has(value);
   const numberKeys = {
+    'miau-bit-planeta-robos-v1': [0,3], 'miau-bit-planeta-robos-estrelas-v1': [0,3],
     'miau-bit-kart-modelo': [0,2], 'miau-bit-kart-primeiro': [0,1],
     'miau-bit-kart-cor': [0,2], 'miau-bit-kart-roda': [0,2],
     'miau-bit-journey-party-v1': [0, 4], 'miau-bit-journey-party-v2': [0, 4],

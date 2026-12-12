@@ -1,6 +1,6 @@
 'use strict';
 const CACHE_PREFIX = 'miau-bit-pwa-';
-const CACHE_NAME = 'miau-bit-pwa-sem-contador-20261209-v32';
+const CACHE_NAME = 'miau-bit-pwa-sem-contador-20261212-v33-ordem';
 const APP_FILES = [
   "assets/miniatura-RPPbrproK3c.jpg",
   "assets/miniatura-E0X3tGRNokc.jpg",
@@ -52,6 +52,7 @@ const APP_FILES = [
   "grande-aventura/oficina.html",
   "grande-aventura/oficina.css",
   "grande-aventura/oficina.js",
+  "cidade-dos-robos/index.html",
   "corrida-das-dimensoes/index.html",
   "corrida-das-dimensoes/jogo3d.js",
   "corrida-das-dimensoes/manifest.webmanifest",
@@ -59,6 +60,7 @@ const APP_FILES = [
   "novas-aventuras/index.html",
   "assets/episodio-brincadeira.svg",
   "novas-aventuras/circuito-do-bit/index.html",
+  "novas-aventuras/planeta-dos-robos/index.html",
   "novas-aventuras/farol-das-nuvens/index.html",
   "novas-aventuras/luma-rosto.svg",
   "novas-aventuras/travessia-da-luma/index.html",
