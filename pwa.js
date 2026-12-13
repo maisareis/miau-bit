@@ -14,6 +14,9 @@
   function rememberInstall() {
     try { window.localStorage.setItem(INSTALLED_KEY, '1'); } catch (_) {}
   }
+  function forgetInstall() {
+    try { window.localStorage.removeItem(INSTALLED_KEY); } catch (_) {}
+  }
   function installRemembered() {
     try { return window.localStorage.getItem(INSTALLED_KEY) === '1'; } catch (_) { return false; }
   }
@@ -87,6 +90,9 @@
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
     installPrompt = event;
+    // O navegador só oferece a instalação quando o app NÃO está instalado.
+    // Se isso acontece, o app foi desinstalado: esquece a lembrança e mostra o cartão de novo.
+    if (!isStandalone() && !installedHere) forgetInstall();
     updateInstalledState();
   });
   window.addEventListener('appinstalled', () => {

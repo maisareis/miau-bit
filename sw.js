@@ -1,6 +1,6 @@
 'use strict';
 const CACHE_PREFIX = 'miau-bit-pwa-';
-const CACHE_NAME = 'miau-bit-pwa-sem-contador-20261212-v34-instalacao';
+const CACHE_NAME = 'miau-bit-pwa-sem-contador-20261212-v35-instalacao';
 const APP_FILES = [
   "assets/miniatura-RPPbrproK3c.jpg",
   "assets/miniatura-E0X3tGRNokc.jpg",
