@@ -189,6 +189,87 @@ const biaEpisode = {
 };
 const newEpisodes = [
   {
+    "title": "Tocamos 3 Notas e Viramos uma Banda Famosa!",
+    "series": "DESCOBERTAS NO QUINTAL",
+    "duration": "2 min e 2 s",
+    "url": "https://youtu.be/khht5RnWmFU",
+    "image": "assets/miniatura-khht5RnWmFU.jpg",
+    "alt": "Cena do episódio Tocamos 3 Notas e Viramos uma Banda Famosa!",
+    "description": "Três notas abrem um portal para uma cidade musical. A turma tem um show pela frente, mas as cores estão sumindo!"
+  },
+  {
+    "title": "O Monstrinho da Luma Ficou GIGANTE!",
+    "series": "PEQUENOS PROGRAMADORES",
+    "duration": "1 min e 31 s",
+    "url": "https://youtu.be/2Nu0CSn4wbQ",
+    "image": "assets/miniatura-2Nu0CSn4wbQ.jpg",
+    "alt": "Cena do episódio O Monstrinho da Luma Ficou GIGANTE!",
+    "description": "Um monstrinho que cabia no colo cresceu demais! Qual ajuste na máquina pode mudar o tamanho dele?"
+  },
+  {
+    "title": "O Dia em que Bit Acreditou em Tudo",
+    "series": "GUARDIÕES DO MUNDO DIGITAL",
+    "duration": "1 min e 32 s",
+    "url": "https://youtu.be/GbBLFhB1-qI",
+    "image": "assets/miniatura-GbBLFhB1-qI.jpg",
+    "alt": "Cena do episódio O Dia em que Bit Acreditou em Tudo",
+    "description": "Uma mensagem sobre uma tempestade magnética assusta Bit. Como descobrir se o aviso é de verdade antes de passar adiante?"
+  },
+  {
+    "title": "O Jogo de Tabuleiro que Ganhou Vida!",
+    "series": "DESCOBERTAS NO QUINTAL",
+    "duration": "1 min e 58 s",
+    "url": "https://youtu.be/HIvBa-ZGNxY",
+    "image": "assets/miniatura-HIvBa-ZGNxY.jpg",
+    "alt": "Cena do episódio O Jogo de Tabuleiro que Ganhou Vida!",
+    "description": "Cada jogada muda alguma coisa de verdade. Será que a turma consegue terminar a partida com um dragãozinho por perto?"
+  },
+  {
+    "title": "O Tico Foi Parar na Lua e Não Sabe Como Voltar!",
+    "series": "PEQUENOS PROGRAMADORES",
+    "duration": "1 min e 43 s",
+    "url": "https://youtu.be/iE1U_5OCRIc",
+    "image": "assets/miniatura-iE1U_5OCRIc.jpg",
+    "alt": "Cena do episódio O Tico Foi Parar na Lua e Não Sabe Como Voltar!",
+    "description": "O foguete decolou com Tico a bordo! Miau e Bit precisam descobrir quais comandos vão trazer o amigo de volta."
+  },
+  {
+    "title": "O Mapa do Tesouro Mentiu?!",
+    "series": "GUARDIÕES DO MUNDO DIGITAL",
+    "duration": "1 min e 40 s",
+    "url": "https://youtu.be/spRNO3731go",
+    "image": "assets/miniatura-spRNO3731go.jpg",
+    "alt": "Cena do episódio O Mapa do Tesouro Mentiu?!",
+    "description": "O mapa criado pela inteligência artificial mostra uma ponte de cristal. E se ela só existir no mapa?"
+  },
+  {
+    "title": "As Rainhas Brigaram e Dividiram o Reino!",
+    "series": "DESCOBERTAS NO QUINTAL",
+    "duration": "2 min e 1 s",
+    "url": "https://youtu.be/6xsF7xKCJFk",
+    "image": "assets/miniatura-6xsF7xKCJFk.jpg",
+    "alt": "Cena do episódio As Rainhas Brigaram e Dividiram o Reino!",
+    "description": "Uma meia pede socorro a Bit. Debaixo da cama, um muro separa os amigos. Será que as rainhas vão ouvir uma à outra?"
+  },
+  {
+    "title": "Tem um Monstro no Quintal?!",
+    "series": "DESCOBERTAS NO QUINTAL",
+    "duration": "1 min e 10 s",
+    "url": "https://youtu.be/Elg_gs1LiJQ",
+    "image": "assets/miniatura-Elg_gs1LiJQ.jpg",
+    "alt": "Cena do episódio Tem um Monstro no Quintal?!",
+    "description": "Bia vê duas orelhas enormes no quintal. De onde vem aquela sombra?"
+  },
+  {
+    "title": "O Que o Labirinto Escondia da Luma?",
+    "series": "PEQUENOS PROGRAMADORES",
+    "duration": "1 min e 21 s",
+    "url": "https://youtu.be/GJaPzm-AQ7A",
+    "image": "assets/miniatura-GJaPzm-AQ7A.jpg",
+    "alt": "Cena do episódio O Que o Labirinto Escondia da Luma?",
+    "description": "O caminho muda enquanto Luma explora o labirinto. Observe as pistas com ela e tente prever a próxima curva."
+  },
+  {
     "title": "Tico e o Jardim Apressado",
     "series": "DESCOBERTAS NO QUINTAL",
     "duration": "1 min e 3 s",
@@ -225,7 +306,7 @@ const newEpisodes = [
   {
     "title": "Bit e o Reino Debaixo da Cama",
     "series": "DESCOBERTAS NO QUINTAL",
-    "url": "https://youtu.be/RxtwVT9vsNM",
+    "url": "https://youtu.be/fMIAYcqIYzv",
     "image": "assets/miniatura-RxtwVT9vsNM.jpg",
     "alt": "Uma meia verde de bolinhas, com botões no lugar dos olhos, ao lado de um castelinho de brinquedo, casinhas de madeira e uma coroa, no chão de um quarto.",
     "description": "Uma busca debaixo da cama leva Bit a um reino escondido."

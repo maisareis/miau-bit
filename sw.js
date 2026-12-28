@@ -1,7 +1,16 @@
 'use strict';
 const CACHE_PREFIX = 'miau-bit-pwa-';
-const CACHE_NAME = 'miau-bit-pwa-sem-contador-20261212-v35-instalacao';
+const CACHE_NAME = 'miau-bit-pwa-sem-contador-20261228-v36-episodios';
 const APP_FILES = [
+  "assets/miniatura-khht5RnWmFU.jpg",
+  "assets/miniatura-2Nu0CSn4wbQ.jpg",
+  "assets/miniatura-GbBLFhB1-qI.jpg",
+  "assets/miniatura-HIvBa-ZGNxY.jpg",
+  "assets/miniatura-iE1U_5OCRIc.jpg",
+  "assets/miniatura-spRNO3731go.jpg",
+  "assets/miniatura-6xsF7xKCJFk.jpg",
+  "assets/miniatura-Elg_gs1LiJQ.jpg",
+  "assets/miniatura-GJaPzm-AQ7A.jpg",
   "assets/miniatura-RPPbrproK3c.jpg",
   "assets/miniatura-E0X3tGRNokc.jpg",
   "assets/miniatura-L3lKgowSqNU.jpg",
