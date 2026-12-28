@@ -306,7 +306,7 @@ const newEpisodes = [
   {
     "title": "Bit e o Reino Debaixo da Cama",
     "series": "DESCOBERTAS NO QUINTAL",
-    "url": "https://youtu.be/fMIAYcqIYzv",
+    "url": "https://youtu.be/RxtwVT9vsNM",
     "image": "assets/miniatura-RxtwVT9vsNM.jpg",
     "alt": "Uma meia verde de bolinhas, com botões no lugar dos olhos, ao lado de um castelinho de brinquedo, casinhas de madeira e uma coroa, no chão de um quarto.",
     "description": "Uma busca debaixo da cama leva Bit a um reino escondido."
