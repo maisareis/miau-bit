@@ -26,9 +26,11 @@
 <body>
 <canvas id="world" aria-label="Cenário tridimensional da Oficina de Robôs"></canvas>
 <div id="ui">
-<nav class="top" aria-label="Portal e áudio"><a href="../index.html#inicio" aria-label="Voltar ao portal">← <span class="long-label">Portal Miau &amp; Bit</span><span class="short-label">Portal</span></a><div class="audio-controls"><button id="music" aria-pressed="true" aria-label="Música ligada">♫ Música ligada</button><button id="sound" aria-pressed="true" aria-label="Efeitos sonoros ligados">🔊 Efeitos</button></div></nav>
+<nav class="top" aria-label="Portal e áudio"><a href="../index.html#inicio" aria-label="Voltar ao portal">← <span class="long-label">Portal Miau &amp; Bit</span><span class="short-label">Portal</span></a><button id="rotateScreen" class="rotate-screen" type="button" aria-label="Jogar na horizontal" aria-pressed="false">↔ Horizontal</button><div class="audio-controls"><button id="music" aria-pressed="true" aria-label="Música ligada">♫ Música ligada</button><button id="sound" aria-pressed="true" aria-label="Efeitos sonoros ligados">🔊 Efeitos</button></div></nav>
+<p id="orientationHelp" class="orientation-help" role="status" hidden></p>
 <section id="garage" class="garage">
-<div class="garage-content">
+<button id="toggleParts" class="toggle-parts" type="button" aria-expanded="true" aria-controls="garageContent">Ocultar peças ↑</button>
+<div class="garage-content" id="garageContent">
   <div class="eyebrow">LABORATÓRIO MIAU &amp; BIT</div>
   <h1>Oficina de Robôs</h1>
   <p class="intro">Monte seu explorador e pilote por uma ilha de máquinas. Recolha energia, salte sobre obstáculos e abra o portal!</p>

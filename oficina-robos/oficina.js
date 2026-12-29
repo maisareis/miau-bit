@@ -1,6 +1,52 @@
 (() => {
 'use strict';
 const $=id=>document.getElementById(id), canvas=$('world');
+const mobileLayout=window.matchMedia('(max-width: 720px), (pointer: coarse) and (max-width: 1024px)');
+const partsToggle=$('toggleParts'),garageContent=$('garageContent');
+partsToggle.addEventListener('click',()=>{
+ const expanded=partsToggle.getAttribute('aria-expanded')==='true';
+ garageContent.hidden=expanded;
+ partsToggle.setAttribute('aria-expanded',String(!expanded));
+ partsToggle.textContent=expanded?'Mostrar peças ↓':'Ocultar peças ↑';
+});
+mobileLayout.addEventListener('change',()=>{
+ if(!mobileLayout.matches){garageContent.hidden=false;partsToggle.setAttribute('aria-expanded','true');partsToggle.textContent='Ocultar peças ↑';}
+});
+const rotateButton=$('rotateScreen'),orientationHelp=$('orientationHelp');
+let orientationTimer=0,openedFullscreen=false;
+function orientationNotice(message){
+ orientationHelp.textContent=message;orientationHelp.hidden=false;
+ clearTimeout(orientationTimer);orientationTimer=setTimeout(()=>{orientationHelp.hidden=true;},6500);
+}
+function syncOrientationButton(){
+ const landscape=window.innerWidth>window.innerHeight;
+ const active=Boolean(document.fullscreenElement && openedFullscreen);
+ rotateButton.setAttribute('aria-pressed',String(active));
+ rotateButton.textContent=active?'↔ Sair da tela cheia':'↔ Horizontal';
+ rotateButton.setAttribute('aria-label',active?'Sair da tela cheia':'Jogar na horizontal');
+ if(landscape)orientationHelp.hidden=true;
+}
+rotateButton.addEventListener('click',async()=>{
+ if(document.fullscreenElement && openedFullscreen){
+   try{screen.orientation?.unlock?.();await document.exitFullscreen();}catch(_){}
+   openedFullscreen=false;syncOrientationButton();return;
+ }
+ try{
+   if(!document.documentElement.requestFullscreen)throw Error('fullscreen');
+   await document.documentElement.requestFullscreen();
+   openedFullscreen=true;
+   if(!screen.orientation?.lock)throw Error('orientation');
+   await screen.orientation.lock('landscape');
+ }catch(_){
+   orientationNotice('Gire o celular para a horizontal. Se necessário, ative a rotação automática nas configurações do aparelho.');
+ }
+ syncOrientationButton();
+});
+document.addEventListener('fullscreenchange',()=>{
+ if(!document.fullscreenElement && openedFullscreen){try{screen.orientation?.unlock?.();}catch(_){}openedFullscreen=false;}
+ syncOrientationButton();
+});
+window.addEventListener('resize',syncOrientationButton);
 let gl; try{gl=canvas.getContext('webgl',{antialias:true,alpha:false,powerPreference:'default'});}catch(_){}
 if(!gl){$('error').hidden=false;$('garage').hidden=true;$('orbit').hidden=true;return;}
 const vs='attribute vec3 p,n; uniform mat4 model,view,proj; varying vec3 normal,world; varying float depth; void main(){vec4 w=model*vec4(p,1.0);mat3 m=mat3(model); normal=normalize(m[0]*n.x/dot(m[0],m[0])+m[1]*n.y/dot(m[1],m[1])+m[2]*n.z/dot(m[2],m[2]));world=w.xyz;vec4 v=view*w;depth=-v.z;gl_Position=proj*v;}';
@@ -698,7 +744,7 @@ function render(time){
  gl.clearColor(sv[0],sv[1],sv[2],1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  let eye,target;
  if(mode==='garage'){
-   if(drag===null)orbit+=dt*.085;
+   if(drag===null && previewMotion)orbit+=dt*.085;
    let offset=canvas.clientWidth>800?1.65:0,sa=Math.sin(orbit),ca=Math.cos(orbit);
    eye=[sa*6.4+ca*offset,3.5,ca*6.4-sa*offset];
    target=[ca*offset,1.18,-sa*offset];
@@ -707,7 +753,26 @@ function render(time){
    eye=[player.x-f*dist,player.y+(viewWide?5.4:3.3),player.z-c*dist];
    target=[player.x+f*2.1,player.y+1.05,player.z+c*2.1];
  }
- gl.uniformMatrix4fv(loc.proj,false,perspective(49*Math.PI/180,w/h,.1,140));
+ // No celular, desenha a bancada na área livre acima das peças.
+ let projectionAspect=w/h;
+ if(mode==='garage' && mobileLayout.matches){
+   const bounds=canvas.getBoundingClientRect(), panel=$('garage').getBoundingClientRect(), nav=document.querySelector('.top').getBoundingClientRect();
+   const landscape=window.innerWidth>window.innerHeight;
+   const top=Math.min(bounds.bottom-1,nav.bottom+34);
+   const bottom=landscape?bounds.bottom:Math.max(top+1,panel.top-5);
+   const pxX=landscape?Math.max(1,Math.floor(w*0.50)):w;
+   const pxTop=Math.max(0,Math.min(h-1,Math.floor((top-bounds.top)*h/Math.max(1,bounds.height))));
+   const pxBottom=Math.max(pxTop+1,Math.min(h,Math.floor((bottom-bounds.top)*h/Math.max(1,bounds.height))));
+   const pxHeight=pxBottom-pxTop;
+   gl.viewport(0,h-pxBottom,pxX,pxHeight);
+   projectionAspect=pxX/pxHeight;
+   // A bancada fica à esquerda quando o painel ocupa a direita.
+   if(landscape){
+     const sa=Math.sin(orbit),ca=Math.cos(orbit);
+     eye=[sa*6.4,3.5,ca*6.4];target=[0,1.18,0];
+   }
+ }
+ gl.uniformMatrix4fv(loc.proj,false,perspective(49*Math.PI/180,projectionAspect,.1,140));
  gl.uniformMatrix4fv(loc.view,false,look(eye,target));gl.uniform3fv(loc.eye,eye);gl.uniform3fv(loc.sky,sv);
  if(mode==='garage'){if(previewMotion)for(let i=0;i<2;i++){treadTravel[i]+=dt*.42;wheelTravel[i]+=dt*.42;}garageScene();C('#294757',0,.43,0,1.6,.025,1.15);robot(0,.45,0,0,1,true);}
  else{drawArena();radarDraw();$('message').style.opacity=clock<noticeUntil?1:0;}

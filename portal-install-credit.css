@@ -15,3 +15,5 @@
 }
 .compact-credit-footer{padding:12px 20px;text-align:center}
 .credit-compact{display:inline-block}
+
+.install-feature[hidden]{display:none!important}

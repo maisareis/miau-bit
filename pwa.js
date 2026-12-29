@@ -57,7 +57,7 @@
     if (installButton) installButton.hidden = installed;
     // O cartão da página inicial também some quando já sabemos que o app foi instalado neste aparelho.
     // O botão da janela "Para quem cuida" continua disponível para quem desinstalou e quer instalar de novo.
-    const hideHomeCard = installed;
+    const hideHomeCard = installed || installRemembered();
     document.querySelectorAll('[data-install-app]').forEach(element => {
       element.hidden = element.closest('[data-install-section]') ? hideHomeCard : installed;
     });
@@ -88,6 +88,8 @@
     output.hidden = false;
     output.focus({preventScroll: true});
   }
+  // Uma oferta nova do navegador indica que ele permite instalar novamente.
+  if (installPrompt && !isStandalone()) forgetInstall();
   window.addEventListener('miau:install-ready', () => {
     installPrompt = window.miauInstallEvent || null;
     if (installPrompt) forgetInstall();
