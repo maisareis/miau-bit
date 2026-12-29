@@ -9,11 +9,29 @@
   "display": "standalone",
   "background_color": "#fbf8ee",
   "theme_color": "#146755",
-  "categories": ["education", "games"],
+  "categories": [
+    "education",
+    "games"
+  ],
   "prefer_related_applications": false,
   "icons": [
-    {"src": "assets/icons/miau-bit-192-v2.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "assets/icons/miau-bit-512-v2.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "assets/icons/miau-bit-maskable-512-v2.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "assets/portal-vivo/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/portal-vivo/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/portal-vivo/icone-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

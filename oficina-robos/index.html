@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10253b">
+<title>Oficina de Robôs: jogo de montar robôs · Miau &amp; Bit</title>
+<meta name="description" content="Monte seu robô com peças, escolha sensores e pilote por três pistas com obstáculos neste jogo grátis para crianças.">
+<link rel="canonical" href="https://miauebit.com.br/oficina-robos/">
+<link rel="stylesheet" href="oficina.css">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Miau &amp; Bit">
+<meta property="og:title" content="Oficina de Robôs: jogo de montar robôs · Miau &amp; Bit">
+<meta property="og:description" content="Monte seu robô com peças, escolha sensores e pilote por três pistas com obstáculos neste jogo grátis para crianças.">
+<meta property="og:url" content="https://miauebit.com.br/oficina-robos/">
+<meta property="og:image" content="https://miauebit.com.br/assets/compartilhar/oficina-de-robos.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ilustração da aventura no Miau &amp; Bit">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Oficina de Robôs: jogo de montar robôs · Miau &amp; Bit">
+<meta name="twitter:description" content="Monte seu robô com peças, escolha sensores e pilote por três pistas com obstáculos neste jogo grátis para crianças.">
+<meta name="twitter:image" content="https://miauebit.com.br/assets/compartilhar/oficina-de-robos.jpg">
+</head>
+<body>
+<canvas id="world" aria-label="Cenário tridimensional da Oficina de Robôs"></canvas>
+<div id="ui">
+<nav class="top"><a href="../index.html#aventuras">← Portal Miau &amp; Bit</a><div class="audio-controls"><button id="music" aria-pressed="true">♫ Música ligada</button><button id="sound" aria-pressed="true">🔊 Efeitos</button></div></nav>
+<section id="garage" class="garage">
+  <div class="eyebrow">LABORATÓRIO MIAU &amp; BIT</div>
+  <h1>Oficina de Robôs</h1>
+  <p class="intro">Monte seu explorador e pilote por uma ilha de máquinas. Recolha energia, salte sobre obstáculos e abra o portal!</p>
+  <div class="tabs" role="group" aria-label="Escolher categoria de peças">
+    <button data-tab="drive" class="active">Base</button><button data-tab="body">Chassi</button><button data-tab="sensor">Sensor</button><button data-tab="tool">Braço</button><button data-tab="suspension">Suspensão</button><button data-tab="power">Bateria</button><button data-tab="antenna">Antena</button><button data-tab="paint">Cor</button>
+  </div>
+  <p id="partHelp" class="part-help"></p>
+  <div id="parts" class="parts"></div>
+  <p id="installed" class="installed" aria-live="polite">Peças encaixadas na bancada.</p>
+  <button id="previewMotion" class="preview-motion" aria-pressed="true">Pausar movimento</button>
+  <label for="mission">Destino da expedição</label>
+  <select id="mission"><option value="0">1 · Vale das Bobinas</option><option value="1">2 · Fábrica Suspensa</option><option value="2">3 · Núcleo Neon</option></select>
+  <p id="missionHelp" class="mission-help"></p>
+  <p class="controls-help">No teclado, use ↑ ou W para andar, ← → ou A D para virar, Espaço para pular e Shift para turbo.</p>
+  <button id="launch" class="launch">🚀 Lançar explorador</button>
+</section>
+<div id="orbit" class="orbit">Arraste o cenário para girar a bancada</div>
+<section id="hud" hidden>
+  <div class="hud-card"><small id="levelName"></small><strong id="objective"></strong><span id="energy"></span><span class="bearing"><b id="arrow">↑</b> <span id="distance"></span></span><div class="meter"><i id="charge"></i></div></div>
+  <canvas id="radar" width="220" height="220" aria-label="Mapa da expedição"></canvas>
+  <div class="hud-actions"><button id="view">📷 Câmera</button><button id="pause">Ⅱ Pausar</button><button id="backToWorkshop" class="back-workshop">← Voltar à oficina</button></div>
+  <div id="message" role="status"></div>
+  <div id="touch" aria-label="Controles de toque">
+    <div class="drive-pad">
+      <button data-key="forward" aria-label="Avançar">▲</button>
+      <button data-key="left" aria-label="Virar à esquerda">◀</button>
+      <button data-key="back" aria-label="Recuar">▼</button>
+      <button data-key="right" aria-label="Virar à direita">▶</button>
+    </div>
+    <div class="directions"><button data-action="jump">Pular</button><button data-action="boost">Turbo</button></div>
+  </div>
+</section>
+<section id="dialog" class="dialog" hidden role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+  <h2 id="dialogTitle"></h2><p id="dialogText"></p><button id="continue" class="launch"></button><button id="return">Voltar à oficina</button>
+</section>
+<section id="error" class="dialog" hidden><h2>O 3D não iniciou</h2><p>Esta aventura precisa de WebGL habilitado no navegador.</p><a href="../index.html#aventuras">Voltar ao portal</a></section>
+</div>
+<script src="audio.js"></script>
+<script src="oficina.js"></script>
+</body>
+</html>

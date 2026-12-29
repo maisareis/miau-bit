@@ -27,16 +27,28 @@
     flagKeys.add('miau-bit-aventura-mundo' + n + '-completo');
   }
   for (let n = 1; n <= 5; n++) flagKeys.add('miau-bit-dimensao-3d-fase-' + n + '-concluida');
-  const typeOf = key => key === 'miau-bit-stars-v1' ? 'stars' : key === 'miau-bit-phases-v1' ? 'phases'
+  const SOS_KEY = 'miau-bit.sos.planeta.v1';
+  const typeOf = key => key === SOS_KEY ? 'sos' : key === 'miau-bit-stars-v1' ? 'stars' : key === 'miau-bit-phases-v1' ? 'phases'
     : key === 'miauBitCorrida3d' ? 'race' : key === 'miau-bit-aventura-personagem' ? 'character'
     : Object.prototype.hasOwnProperty.call(numberKeys, key) ? 'number' : flagKeys.has(key) ? 'flag' : null;
   const keys = ['miau-bit-stars-v1', 'miau-bit-phases-v1', ...Object.keys(numberKeys), ...flagKeys,
-    'miau-bit-aventura-personagem', 'miauBitCorrida3d'];
+    'miau-bit-aventura-personagem', 'miauBitCorrida3d', SOS_KEY];
   const fail = () => { throw new Error('Este arquivo não é uma cópia válida das conquistas do Miau & Bit.'); };
   function decode(key, raw) {
     if (typeof raw !== 'string' || raw.length > MAX_BYTES) return fail();
     const type = typeOf(key);
     if (!type) return fail();
+    if (type === 'sos') {
+      let value; try { value = JSON.parse(raw); } catch (_) { return fail(); }
+      if (!isRecord(value) || !Array.isArray(value.wins) || !Array.isArray(value.off)) return fail();
+      if (value.wins.length > 10 || !value.wins.every(n => Number.isInteger(n) && n >= 1 && n <= 10)) return fail();
+      const wins = [...new Set(value.wins)].sort((a,b) => a-b);
+      const unlock = [0,2,5,8,10,10];
+      if (!Number.isInteger(value.paint) || value.paint < 0 || value.paint >= unlock.length || unlock[value.paint] > wins.length) return fail();
+      if (value.off.length > 4 || !value.off.every(n => [1,4,7,9].includes(n) && n <= wins.length)) return fail();
+      return {wins, paint:value.paint, off:[...new Set(value.off)]};
+    }
+
     if (type === 'number') {
       const value = Number(raw), bounds = numberKeys[key];
       if (!/^\d+$/.test(raw) || !Number.isSafeInteger(value) || value < bounds[0] || value > bounds[1]) return fail();
@@ -82,7 +94,8 @@
     const worlds = [...flagKeys].filter(key => /aventura-mundo\d+-completo$/.test(key) && progress[key]).length;
     const extras = ['miau-bit-labirinto-anuncios-v1', 'miau-bit-teatro-tico-v1', 'miau-bit-fabrica-bolhas-v1',
       'miau-bit-perfis-espelhados-v1', 'miau-bit-cofre-duas-chaves-v1', 'miau-bit-nave-instrucoes-v1'].reduce((total,key) => total + (progress[key] ? decode(key,progress[key]) : 0), 0);
-    return {stars, phases, worlds, extras};
+    const sos = progress[SOS_KEY] ? decode(SOS_KEY, progress[SOS_KEY]).wins.length : 0;
+    return {stars, phases, worlds, extras, sos};
   }
   function exportData(storage) {
     const progress = read(storage);
@@ -94,7 +107,12 @@
     for (const [key, raw] of Object.entries(incoming.progress)) {
       const a = current[key] === undefined ? null : decode(key, current[key]), b = decode(key, raw), type = typeOf(key);
       if (a === null) { merged[key] = raw; continue; }
-      if (type === 'stars') merged[key] = JSON.stringify([...new Set([...a, ...b])]);
+      if (type === 'sos') {
+        const wins = [...new Set([...a.wins, ...b.wins])].sort((x,y) => x-y);
+        const off = [...new Set([...a.off, ...b.off])].filter(n => n <= wins.length);
+        merged[key] = JSON.stringify({wins, paint:a.paint || b.paint, off});
+      }
+      else if (type === 'stars') merged[key] = JSON.stringify([...new Set([...a, ...b])]);
       else if (type === 'phases' || type === 'race') {
         const joined = Object.assign(Object.create(null), a);
         for (const [id, value] of Object.entries(b)) joined[id] = type === 'race' ? !!joined[id] || value : Math.max(joined[id] || 0, value);
@@ -126,7 +144,7 @@
   const input = document.getElementById('progress-file'), status = document.getElementById('progress-transfer-status');
   const review = document.getElementById('progress-import-review'), description = document.getElementById('progress-import-description');
   let pending = null;
-  const counts = value => value.stars + ' aventuras descobertas, ' + value.phases + ' fases e ' + value.worlds + ' mundos concluídos' + (value.extras ? ', mais ' + value.extras + ' desafios das brincadeiras da turma' : '');
+  const counts = value => (value.sos ? value.sos + ' missões da Cidade dos Robôs, ' : '') + value.stars + ' aventuras descobertas, ' + value.phases + ' fases e ' + value.worlds + ' mundos concluídos' + (value.extras ? ', mais ' + value.extras + ' desafios das brincadeiras da turma' : '');
   const report = message => { status.textContent = message; };
   exportButton.addEventListener('click', () => {
     try {
@@ -166,5 +184,5 @@
       document.getElementById('progress-choose-file').focus();
     } catch (error) { report(error.message); }
   });
-  document.getElementById('grownups-dialog').addEventListener('close', () => { pending = null; review.hidden = true; });
+  
 })();

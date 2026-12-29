@@ -181,3 +181,6 @@ button:focus-visible,a:focus-visible{outline:4px solid #f3b53e;outline-offset:3p
  .kingdom-specials .race-portal-art{flex-direction:row;width:clamp(120px,38vw,152px);min-height:44px;font-size:20px;padding:5px;border-radius:12px}
  .kingdom-specials span{font-size:11px}
 }
+
+.kingdom-specials .workshop-portal{background:#25594ff2;border-color:#9cead4;box-shadow:0 0 16px #80e9be80}
+@media(min-width:601px) and (max-width:850px){.kingdom-specials{right:2%;gap:5px}.kingdom-specials .race-portal-art{width:110px;font-size:23px}.kingdom-specials span{font-size:11px}}

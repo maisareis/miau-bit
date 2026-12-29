@@ -1,5 +1,5 @@
-const CACHE = 'miau-bit-corrida3d-v8';
-const FILES = ['./', './index.html', './jogo3d.js', './manifest.webmanifest', '../grande-aventura/karts.js', '../grande-aventura/oficina.html', '../grande-aventura/oficina.css', '../grande-aventura/oficina.js'];
+const CACHE = 'miau-bit-corrida3d-v9';
+const FILES = ['./', './index.html', './jogo3d.js', './acesso.js', './manifest.webmanifest', '../grande-aventura/karts.js', '../grande-aventura/oficina.html', '../grande-aventura/oficina.css', '../grande-aventura/oficina.js'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);

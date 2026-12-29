@@ -1,4 +1,6 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Miau & Tico • SOS na Cidade dos Robôs</title>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>SOS na Cidade dos Robôs: jogo de robôs grátis · Miau &amp; Bit</title>
+<meta name="description" content="Pilote o robô Tico pela cidade, siga pistas e apague incêndios com água neste jogo de aventura grátis para crianças.">
+<link rel="canonical" href="https://miauebit.com.br/cidade-dos-robos/">
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:linear-gradient(#3865c7,#8fe3ff 33%,#ffe1b6 55%,#509ab6);color:white;font: bold 16px/1.35 system-ui,sans-serif;overflow:hidden}
 #game,#screen{position:fixed;inset:0;width:100%;height:100%}button{font:inherit;font-weight:900;background:#12284deb;color:white;border:2px solid #ffffff65;padding:10px 16px;border-radius:16px;cursor:pointer;min-height:46px}button:active{transform:scale(.95)}[hidden]{display:none!important}
@@ -30,7 +32,21 @@ body{background:linear-gradient(#2264be,#95dafa 28%,#ffe5b6 51%,#50a5cf)}
 #screen,#screen *{touch-action:pan-y}
 #screen{align-items:safe center;padding-block:24px}
 @media(max-height:640px){#screen h1{font-size:32px;margin:6px 0}#screen p{margin:8px 0;font-size:15px}#menu button{min-height:41px!important;padding:6px!important;margin-top:7px}footer{margin-top:10px}}
-</style><style>
+</style><meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Miau &amp; Bit">
+<meta property="og:title" content="SOS na Cidade dos Robôs: jogo de robôs grátis · Miau &amp; Bit">
+<meta property="og:description" content="Pilote o robô Tico pela cidade, siga pistas e apague incêndios com água neste jogo de aventura grátis para crianças.">
+<meta property="og:url" content="https://miauebit.com.br/cidade-dos-robos/">
+<meta property="og:image" content="https://miauebit.com.br/assets/compartilhar/cidade-dos-robos.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ilustração da aventura no Miau &amp; Bit">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SOS na Cidade dos Robôs: jogo de robôs grátis · Miau &amp; Bit">
+<meta name="twitter:description" content="Pilote o robô Tico pela cidade, siga pistas e apague incêndios com água neste jogo de aventura grátis para crianças.">
+<meta name="twitter:image" content="https://miauebit.com.br/assets/compartilhar/cidade-dos-robos.jpg">
+</head><body><style>
 #atlas,#atlas *{touch-action:manipulation}#atlas{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 48%,#08123360);font-weight:750}
 #atlas button,#atlas aside,#atlas header,#atlas nav{pointer-events:auto}
 #atlas header,#atlas aside,#legend{position:absolute;left:5%;width:32%;z-index:1}
@@ -92,8 +108,21 @@ body.tutor #top,body.tutor #bonus,body.tutor #msg,body.tutor #view{display:none}
 @media(max-height:530px){#coach{left:7px;top:6px;transform:none;width:26vw;padding:6px}#turn{font-size:10px}#tip{font-size:12px}#pattern{gap:3px}#pattern b{width:20px;height:21px;font-size:14px;border-radius:5px}#helpMe{top:7px;left:auto;right:66px;min-height:36px}}
 </style>
 <div id="lesson" style="position:relative;z-index:2"><div id="coach"><div id="turn"></div><div id="tip" role="status"></div><div id="pattern"></div></div><button id="helpMe">Dica</button><div id="tiles"></div></div>
+<style>
+#returnMap{display:flex;align-items:center;gap:5px;background:#155e70;color:#fff;border-color:#8de8ed}
+#returnMap:focus-visible{outline:3px solid #ffdc65;outline-offset:2px}
+body.playing #top{max-width:calc(100% - 245px)}
+@media(max-width:600px){
+ #buttons{right:7px;top:8px;gap:4px}
+ #buttons button{min-height:38px;padding:5px 8px;font-size:13px;border-radius:12px}
+ body.playing #top{left:7px;top:8px;max-width:calc(100% - 154px);padding:7px 8px}
+ body.mission #top{max-width:calc(100% - 154px)}
+ #returnMap .map-label{display:none}
+ #returnMap{min-width:38px;justify-content:center}
+}
+</style>
 <canvas id="game"></canvas><section id="atlas" hidden aria-label="Mapa de missões">
-<header><small>MIAU & TICO • EXPEDIÇÃO</small><h1>Planeta dos Robôs</h1><div id="tally"></div></header>
+<header><small>MIAU & TICO • EXPEDIÇÃO</small><h1>Mapa de missões</h1><div id="tally"></div></header>
 <aside id="info"><small id="number"></small><h2 id="missionName"></h2><p id="story"></p><button id="playMission">Jogar</button></aside>
 <div id="pins"></div><div id="legend">Escolha um número no planeta para descobrir a missão.</div>
 <nav><button id="home">← Início</button><button id="gear">Oficina e medalhas</button></nav>
@@ -157,13 +186,13 @@ html,body{height:100%;background-color:#080f2e}
 
 <div id="hud" hidden>
 <div id="bonus" hidden></div><div id="top"><small id="status"></small><div id="goal"></div><div id="nav"></div><progress id="meter" hidden value="0" max="1"></progress></div>
-<div id="buttons"><button id="view">Vista</button><button id="pause" aria-label="Pausar">Ⅱ</button></div>
+<div id="buttons"><button id="returnMap" type="button" aria-label="Voltar ao mapa de missões" title="Voltar ao mapa de missões"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg><span class="map-label">Mapa</span></button><button id="view">Vista</button><button id="pause" aria-label="Pausar">Ⅱ</button></div>
 <canvas id="map" width="350" height="350" aria-label="Mapa da cidade"></canvas>
 <div id="msg" role="status"></div>
 <div id="steer"><button data-key="left">◀</button><div><button data-key="up">▲</button><button data-key="down">▼</button></div><button data-key="right">▶</button></div>
 <div id="actions"><button id="water" hidden>Água</button><button id="jump">Pular</button><button id="boost">Turbo</button></div></div>
-<section id="screen"><article id="menu"><nav class="return-links" aria-label="Sair da Cidade dos Robôs"><a href="../grande-aventura/index.html#reino">← Voltar ao Reino</a><a href="../index.html">Portal principal</a></nav><small>PLANETA DOS ROBÔS</small><h1 id="title"><em>SOS</em> na Cidade dos Robôs</h1><p id="intro">“Socorro! A cidade está ficando sem energia!” O sinal sumiu. Miau e Tico pousaram entre os prédios. Siga as pistas do Miau. Quem pediu ajuda?</p><button id="worlds">Mapa 3D · 10 missões</button><button id="advance" hidden>Próxima fase</button><button id="go">Fase 1 · Investigue com Tico</button><button id="rescue">Fase 2 · Ajude os bombeiros</button><button id="ship">Fase 3 · Conserte a nave</button><footer>Setas ou WASD para pilotar · Espaço para pular<br>Shift para turbo · V para mudar a vista · P para pausar · F para água</footer></article></section>
-<section id="error" hidden>Ative o WebGL no navegador para jogar.<nav class="return-links" aria-label="Sair da Cidade dos Robôs"><a href="../grande-aventura/index.html#reino">← Voltar ao Reino</a><a href="../index.html">Portal principal</a></nav></section>
+<section id="screen"><article id="menu"><nav class="return-links" aria-label="Sair da Cidade dos Robôs"><a href="../index.html">Portal principal</a></nav><small>PLANETA DOS ROBÔS</small><h1 id="title"><em>SOS</em> na Cidade dos Robôs</h1><p id="intro">“Socorro! A cidade está ficando sem energia!” O sinal sumiu. Miau e Tico pousaram entre os prédios. Siga as pistas do Miau. Quem pediu ajuda?</p><button id="worlds">🗺 Mapa de missões · 10 missões</button><button id="advance" hidden>Próxima missão</button><button id="go" hidden>Continuar</button><button id="rescue" hidden>Ajude os bombeiros</button><button id="ship" hidden>Conserte a nave</button><footer>Setas ou WASD para pilotar · Espaço para pular<br>Shift para turbo · V para mudar a vista · P para pausar · M para o mapa · F para água</footer></article></section>
+<section id="error" hidden>Ative o WebGL no navegador para jogar.<nav class="return-links" aria-label="Sair da Cidade dos Robôs"><a href="../index.html">Portal principal</a></nav></section>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),canvas=$('game');let gl;try{gl=canvas.getContext('webgl',{antialias:true,alpha:true,powerPreference:'default'})||canvas.getContext('experimental-webgl')}catch(e){}if(!gl){$('screen').hidden=true;$('error').hidden=false;$('menu').hidden=true;return}
@@ -715,20 +744,20 @@ function earn(n){
 }
 const pins=chapters.map(([name],i)=>{
  const el=document.createElement('button');el.className='pin';el.textContent=i+1;
- el.setAttribute('aria-label','Fase '+(i+1)+'. '+name);el.onclick=()=>choose(i+1);$('pins').appendChild(el);return el;
+ el.setAttribute('aria-label','Missão '+(i+1)+'. '+name);el.onclick=()=>choose(i+1);$('pins').appendChild(el);return el;
 });
 function choose(n){
  selection=n;
  pins.forEach((p,i)=>{p.className='pin'+(medals.has(i+1)?' done':'')+(n===i+1?' picked':'');p.setAttribute('aria-pressed',n===i+1)});
  $('number').textContent='MISSÃO '+String(n).padStart(2,'0')+' / 10'+(medals.has(n)?'   ✓ CONCLUÍDA':'');
  $('missionName').textContent=chapters[n-1][0];$('story').textContent=chapters[n-1][1];
- $('playMission').textContent=(medals.has(n)?'Repetir':'Jogar')+' fase '+n;
+ $('playMission').textContent=(medals.has(n)?'Repetir missão ':'Jogar missão ')+n;
  $('info').scrollTop=0;
 }
 function showMap(n){
  keys.clear();stopWater();mode='atlas';camera=null;
  $('atlas').hidden=false;$('hud').hidden=$('screen').hidden=true;
- document.body.classList.remove('playing','mission');
+ document.body.classList.remove('playing','mission','tutor');
  $('tally').textContent=medals.size===10?'★ Herói do Planeta dos Robôs':medals.size+'/10 medalhas  •  '+[4,5,6,7,8,9].filter(n=>medals.has(n)).length+'/6 fragmentos'+(stored?'':' • Sem salvamento');
  choose(n||chapters.findIndex((_,i)=>!medals.has(i+1))+1||1);
 }
@@ -1078,7 +1107,7 @@ function guide(){
  }else{
   coach();return
  }
- $('status').textContent='Fase '+level+' · '+status+' · '+score+' cargas';
+ $('status').textContent='Missão '+level+' · '+status+' · '+score+' cargas';
  $('goal').textContent=goal;$('nav').textContent=hint;
  $('meter').hidden=meter<0;$('meter').value=Math.max(0,meter);
  $('msg').hidden=time>noticeUntil;$('bonus').hidden=time>=bonusUntil;
@@ -1387,11 +1416,13 @@ function setMode(next){
  $('screen').hidden=play;$('hud').hidden=!play;
  $('water').hidden=stage!==4;$('rescue').hidden=!['intro','win'].includes(mode);
 
- $('ship').textContent=stage===9?'Jogar a fase 3 de novo':'Fase 3 · Conserte a nave';
+ $('ship').textContent=stage===9?'Repetir missão 3':'Conserte a nave';
  $('ship').hidden=!['intro','win'].includes(mode);
- $('worlds').textContent=mode==='intro'?'Mapa 3D · 10 missões':'Mapa de missões';
+ $('worlds').textContent=mode==='intro'?'🗺 Mapa de missões · 10 missões':'Mapa de missões';
+ $('rescue').hidden=$('ship').hidden=true;
+ $('go').hidden=mode==='intro';
  $('advance').hidden=mode!=='win'||level===10;
- if(!$('advance').hidden)$('advance').textContent='Fase '+(level+1)+' · '+chapters[level][0];
+ if(!$('advance').hidden)$('advance').textContent='Missão '+(level+1)+' · '+chapters[level][0];
  if(!play)$('screen').scrollTop=0;
  if(play)return;
  let awardText=mode==='win'?earn(level):'';
@@ -1402,14 +1433,14 @@ function setMode(next){
   }else{
    $('title').textContent=medals.size===10?'Herói do Planeta dos Robôs!':level===10?'Planeta salvo!':'Missão cumprida!';
    $('intro').textContent=['A nave localizou a fábrica que emite o sinal.','A linha parou. Um gigante pede ajuda!','O gigante abriu a rota do vulcão.','Tico escapou! Há um túnel debaixo d’água.','Todos a salvo! O céu está cheio de meteoros.','Escudos ligados! É hora de reiniciar o núcleo.','Você corrigiu os comandos e trouxe a luz de volta ao planeta!'][level-4]+(level<10?' Fragmento recuperado!':'')+awardText;
-   $('go').textContent='Repetir fase '+level;
+   $('go').textContent='Repetir missão '+level;
   }
   return;
  }
  if(mode==='win'&&stage===9){
   $('title').textContent='Decolagem perfeita!';
   $('intro').textContent='A nave voltou a voar! Miau e Tico levaram as baterias até os robôs das ilhas. Você ganhou '+score+' cargas.'+awardText;
-  $('go').textContent='Fase 1 · Investigue com Tico';return
+  $('go').textContent='Investigue com Tico';return
  }
  if(mode==='pause'&&stage>=7){
   $('title').textContent='Pausa';$('intro').textContent=stage===8?'A nave está decolando!':parts[part].goal+' Pule as ondas rosas ou atravesse com o turbo.';
@@ -1418,13 +1449,13 @@ function setMode(next){
 
  if(mode==='next'){
  awardText=earn(1);
- $('title').textContent='Fase 2 · Ajude os bombeiros';
+ $('title').textContent='Ajude os bombeiros';
  $('intro').textContent='As baterias voltaram! Mas o alarme disparou em cinco pontos da cidade. Miau chamou os bombeiros. Use o jato de água do Tico para resgatar os cinco robôs e levá-los à base.'+awardText;
- $('go').textContent='Começar a fase 2';
+ $('go').textContent='Continuar resgate';
  }else if(mode==='win'){
  $('title').textContent='Cidade salva!';
  $('intro').textContent='Tico trouxe os cinco robôs para casa! Miau e os bombeiros já esperavam na base. Agora a nave de resgate precisa de conserto. Você conseguiu '+score+' cargas.'+awardText;
- $('go').textContent='Fase 1 · Investigue com Tico';
+ $('go').textContent='Investigue com Tico';
  }else{
  $('title').textContent='Pausa';
  $('intro').textContent=stage===4?'Chegue perto das chamas e segure F ou o botão Água. O jato mira sozinho.':'Miau está no rádio. A investigação continua de onde você parou.';
@@ -1455,12 +1486,14 @@ function turbo(){if(level===10&&M&&M.t<M.show)return;
  boost=M ? .72 : 1.35;cooldown=M&&flying()&&medals.size>=6?2.25:4;slow=0;
 }
 function changeView(){wide=!wide;$('view').textContent=wide?'Seguir':'Vista';}
+$('returnMap').onclick=()=>showMap(level);
 $('view').onclick=changeView;$('pause').onclick=pause;$('jump').onclick=jump;$('boost').onclick=turbo;
 const bind={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down'};
 window.addEventListener('keydown',e=>{
  if(!['play','pause'].includes(mode))return;
  if(bind[e.code]||e.code==='Space')e.preventDefault();
  if(e.repeat)return;
+ if(e.code==='KeyM'){e.preventDefault();showMap(level);return;}
  if(['Escape','KeyP'].includes(e.code))return pause();
  if(mode!=='play')return;
  if(bind[e.code])keys.add(bind[e.code]);
@@ -1765,4 +1798,4 @@ function frame(now){
  city();requestAnimationFrame(frame);
 }
 reset();requestAnimationFrame(frame);
-})();</script></html>
+})();</script></body></html>

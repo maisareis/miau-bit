@@ -86,12 +86,12 @@ function journeyCard(a) {
   const done = completedPhases(a.id);
   const next = Math.min(phaseCount(a.id), done + 1);
   const href = locked ? '#novidades' : phaseURL(a.id, done === phaseCount(a.id) ? 1 : next);
-  const art = a.bonus ? bonusCardArt(a.id) : cardArt(a.id);
+  const art = '<img class="game-cover" src="' + portalGameCover(a.id) + '" alt="" loading="lazy">';
   const category = a.category || (a.id === 'safety' ? 'SEGURANÇA DIGITAL' : a.id.toUpperCase());
   return '<a class="adventure-card ' + (locked ? 'locked-card' : '') + '" href="' + href + '" aria-label="' +
     (locked ? a.title + ': abre com ' + threshold + ' estrelas' : 'Jogar ' + a.title) + '">' +
     (locked ? '<span class="complete-mark bonus-label">♧ Novo cantinho</span>' : discovered.has(a.id) ? '<span class="complete-mark">✦ Estrela conquistada</span>' : '') +
-    '<div class="adventure-illustration ' + a.id + '">' + art + '</div><div class="card-content"><div class="card-label"><span>' + category + '</span><span>◷ ' + a.time + '</span></div><h3>' + a.title + '</h3><p>' + a.description + '</p>' +
+    '<div class="adventure-illustration has-cover ' + a.id + '">' + art + '</div><div class="card-content"><div class="card-label"><span>' + category + '</span><span>◷ ' + a.time + '</span></div><h3>' + a.title + '</h3><p>' + a.description + '</p>' +
     (phaseCount(a.id) > 1 ? '<div class="card-phases">' + phaseDots(a) + '<small>' + done + ' de ' + phaseCount(a.id) + ' fases</small></div>' : '') +
     '<div class="card-cta">' + (locked ? 'Abre com ' + threshold + ' estrelas' : done > 0 && done < phaseCount(a.id) ? 'Continuar na fase ' + next : discovered.has(a.id) ? 'Brincar de novo' : 'Vamos brincar') + ' <span aria-hidden="true">↗</span></div></div></a>';
 }

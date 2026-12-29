@@ -2,6 +2,7 @@
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 const main = $('#main');
+const portalHomeMarkup = main.innerHTML;
 const adventures = [
   {id:'scratch', tag:'SCRATCH · PRIMEIROS COMANDOS', title:'A estrela que caiu', description:'Bit precisa da sua ajuda para devolver uma estrela ao céu.', time:'5 min', skill:'Caminhos e lógica', medal:'Inventor de caminhos', symbol:'↗', filter:'logica'},
   {id:'python', tag:'PYTHON · REPETIÇÕES', title:'O piquenique das luzes', description:'Uma ideia brilhante para acender o quintal inteirinho!', time:'3 min', skill:'Criar e repetir', medal:'Acendedor de ideias', symbol:'☀', filter:'criar'},
@@ -400,8 +401,11 @@ function bindEpisodeLinks() {
 }
 
 function home() {
-  main.innerHTML = `<section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="little-star" aria-hidden="true">✦</span> UM MUNDO DE IDEIAS ESPERA POR VOCÊ</div><h1>Brincar, inventar<br>e <em>descobrir.</em></h1><p>No quintal de Miau e Bit, uma pequena ideia pode virar uma grande aventura. Vamos nessa?</p><div class="hero-actions"><a class="button primary" href="#aventuras">Quero jogar</a><a class="button secondary" href="#episodios">Quero assistir</a></div><a class="text-link hero-meet" href="#turma">Conhecer a turma</a><div class="hero-foot"><span>✦ Para pequenos curiosos de 6 anos ou mais</span><span>No seu ritmo</span></div></div><div class="hero-picture"><img class="hero-art" src="assets/quintal.webp" alt="Miau, um gatinho laranja inventor, segura uma estrela brilhante ao lado de Bit, seu amigo robozinho verde, no quintal de uma oficina." width="768" height="512" fetchpriority="high"><span class="picture-star" aria-hidden="true">✦</span><span class="handwritten">Uma ideia. Dois amigos. Mil possibilidades!</span><span class="picture-orbit" aria-hidden="true">imaginar<br>é só o<br>começo ↗</span></div></section><section class="welcome-strip"><span class="line"></span><span class="flower" aria-hidden="true">✳</span> Aqui a gente aprende fazendo… e se diverte descobrindo! <span class="flower" aria-hidden="true">✳</span><span class="line"></span></section>${featuredNicoEpisode()}${featuredTicoEpisode()}<section class="adventure-section"><div class="section-heading"><div><div class="eyebrow">ESCOLHA UMA HISTÓRIA. LEVE SUA CURIOSIDADE.</div><h2>Qual vai ser a aventura de hoje?</h2><p>Cada descoberta começa com um “e se…?”</p></div><a class="text-link" href="#aventuras">Explorar o quintal ↗</a></div><div class="adventure-grid">${adventures.slice(0,4).map(card).join('')}</div></section><section class="adventure-section aw-new-section"><div class="section-heading"><div><div class="eyebrow">MAIS JEITOS DE CUIDAR DO NOSSO MUNDO DIGITAL</div><h2>Pequenas atitudes, grandes cuidados.</h2><p>Cinco histórias para cuidar da turma e descobrir novas pistas.</p></div></div><div class="adventure-grid">${awarenessAdventures.map(card).join('')}</div></section><aside class="story-teaser"><span class="teaser-doodle" aria-hidden="true">✧</span><div><h2>O melhor ingrediente? A sua imaginação.</h2><p>Miau tem muitas ideias. Bit adora experimentar. Luma traz novas perguntas. E você é a peça que faltava nessa turma!</p></div><a class="button yellow" href="#turma">Conhecer nossa turma <span aria-hidden="true">↗</span></a></aside>`;
+  main.innerHTML = portalHomeMarkup;
+  const progress = $('#home-journey');
+  if (progress) progress.innerHTML = journeyBanner();
 }
+
 function ticoSVG() {
   return `<svg class="friend-art" viewBox="0 0 180 210" role="img" aria-label="Tico, robozinho branco e amarelo com dois olhos azuis e duas esteiras"><ellipse cx="90" cy="199" rx="65" ry="8" fill="#dbeade"/><path d="M90 36l5-16" stroke="#6c8179" stroke-width="5" stroke-linecap="round"/><circle cx="98" cy="15" r="9" fill="#6bcdd0"/><circle cx="98" cy="15" r="4" fill="#fff5da"/><path d="M49 119l-20 19m100-18 20-18" stroke="#6c8179" stroke-width="11" stroke-linecap="round"/><circle cx="27" cy="140" r="11" fill="#e9ba55"/><circle cx="151" cy="98" r="11" fill="#e9ba55"/><rect x="43" y="99" width="94" height="64" rx="22" fill="#fff5da" stroke="#6c8179" stroke-width="3"/><rect x="66" y="111" width="48" height="37" rx="11" fill="#6bc1b9"/><circle cx="90" cy="136" r="8" fill="#f1ca69"/><circle cx="76" cy="122" r="4" fill="#f1ca69"/><circle cx="88" cy="119" r="4" fill="#f1ca69"/><circle cx="101" cy="122" r="4" fill="#f1ca69"/><rect x="34" y="153" width="35" height="43" rx="15" fill="#344b46"/><rect x="111" y="153" width="35" height="43" rx="15" fill="#344b46"/><path d="M39 161h9m-10 26h10m79-26h12m-12 26h12" stroke="#6c8179" stroke-width="3" stroke-linecap="round"/><circle cx="54" cy="175" r="11" fill="#e9ba55"/><circle cx="126" cy="175" r="11" fill="#e9ba55"/><circle cx="54" cy="175" r="4" fill="#fff5da"/><circle cx="126" cy="175" r="4" fill="#fff5da"/><path d="M72 163h36" stroke="#e9ba55" stroke-width="11"/><circle cx="30" cy="70" r="12" fill="#e9ba55"/><circle cx="150" cy="70" r="12" fill="#e9ba55"/><rect x="36" y="35" width="108" height="73" rx="26" fill="#fff5da" stroke="#6c8179" stroke-width="3"/><path d="M66 36h48" stroke="#e9ba55" stroke-width="7" stroke-linecap="round"/><rect x="47" y="47" width="86" height="49" rx="17" fill="#243e36"/><ellipse cx="68" cy="67" rx="8" ry="10" fill="#73d8d8"/><ellipse cx="112" cy="67" rx="8" ry="10" fill="#73d8d8"/><path d="M79 83q11 10 22 0" fill="none" stroke="#73d8d8" stroke-width="3" stroke-linecap="round"/></svg>`;
 }
@@ -442,7 +446,7 @@ function novaAventuraArt(id) {
   const farol = '<path d="M25 110h51q12-2 8-14-4-9-15-7-2-16-18-16-17 0-20 17-13-1-14 10-1 10 8 10z" fill="#fff5da"/><path d="M89 145h89q16 0 16-12t-17-12q-3-20-23-18-17 1-20 17-17-9-27 7-26-4-25 9 0 9 7 9z" fill="#a8c5af"/><path d="M110 134l8-65h29l9 65z" fill="#fff5da" stroke="#397d70" stroke-width="4" stroke-linejoin="round"/><path d="M115 90h35l3 16h-40z" fill="#397d70"/><rect x="115" y="45" width="36" height="26" rx="5" fill="#e7bb5f" stroke="#397d70" stroke-width="4"/><path d="M109 44l24-22 24 22z" fill="#397d70"/><path d="M127 51h12v12h-12z" fill="#fff5da"/><path d="M162 49l42-13m-42 28 42 13" fill="none" stroke="#e6b84f" stroke-width="5" stroke-linecap="round"/><path d="M77 38v15M70 45h14M209 112v13M203 118h13" stroke="#e99b61" stroke-width="4"/>';
   const circuito = '<path d="M48 106h39v-19h28m51 0h35v26h20" fill="none" stroke="#8cad70" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="22" y="81" width="34" height="47" rx="8" fill="#fff5da" stroke="#397d70" stroke-width="4"/><path d="M33 76h12M39 93v16m-8-8h16" stroke="#397d70" stroke-width="4" stroke-linecap="round"/><circle cx="221" cy="113" r="11" fill="#e7bb5f" stroke="#397d70" stroke-width="4"/><path d="M125 38V25" stroke="#397d70" stroke-width="5"/><circle cx="125" cy="21" r="6" fill="#e99b61"/><rect x="86" y="40" width="80" height="61" rx="19" fill="#397d70"/><rect x="96" y="50" width="60" height="39" rx="12" fill="#fff5da"/><circle cx="111" cy="66" r="5" fill="#397d70"/><circle cx="141" cy="66" r="5" fill="#397d70"/><path d="M119 78q7 7 14 0" fill="none" stroke="#397d70" stroke-width="3" stroke-linecap="round"/><rect x="101" y="99" width="50" height="37" rx="11" fill="#397d70"/><path d="M115 115h22" stroke="#e7bb5f" stroke-width="6" stroke-linecap="round"/><path d="M110 137v8m32-8v8" stroke="#397d70" stroke-width="7" stroke-linecap="round"/><path d="M65 35v14M58 42h14M191 31v12M185 37h12" stroke="#e99b61" stroke-width="4"/>';
   const luma = '<path d="M30 137q85 26 190-7" fill="none" stroke="#a6c5bc" stroke-width="13" stroke-linecap="round" stroke-dasharray="2 17"/><rect x="29" y="126" width="59" height="18" rx="7" fill="#397d70"/><rect x="153" y="127" width="64" height="18" rx="7" fill="#9ab6a0"/><path d="M198 125v-22m0 10q-15-11-20-1 12 12 20 1" fill="none" stroke="#397d70" stroke-width="4" stroke-linecap="round"/><circle cx="198" cy="92" r="16" fill="#a694c3"/><circle cx="198" cy="92" r="6" fill="#fff5da"/><path d="M41 51v15M34 58h14M221 42v12M215 48h12" stroke="#e99b61" stroke-width="4"/>' + lumaSVG().replace('<svg ', '<svg x="81" y="0" width="102" height="133" ');
-  const robos = '<rect x="45" y="22" width="160" height="70" rx="14" fill="#2b4a63"/><circle cx="85" cy="57" r="14" fill="#ff8f8f"/><circle cx="125" cy="57" r="14" fill="#ffe28b"/><circle cx="165" cy="57" r="14" fill="#8af0b0"/><path d="M125 100v-8" stroke="#e9f7f5" stroke-width="4"/><circle cx="125" cy="90" r="5" fill="#ffe28b"/><rect x="93" y="100" width="64" height="46" rx="13" fill="#e9f7f5"/><circle cx="112" cy="120" r="6" fill="#215e6b"/><circle cx="138" cy="120" r="6" fill="#215e6b"/><path d="M110 134q15 8 30 0" stroke="#215e6b" stroke-width="4" fill="none" stroke-linecap="round"/>'; const drawings = {farol: farol, circuito: circuito, travessia: luma, robos: robos};
+  const robos = '<rect x="45" y="22" width="160" height="70" rx="14" fill="#2b4a63"/><circle cx="85" cy="57" r="14" fill="#ff8f8f"/><circle cx="125" cy="57" r="14" fill="#ffe28b"/><circle cx="165" cy="57" r="14" fill="#8af0b0"/><path d="M125 100v-8" stroke="#e9f7f5" stroke-width="4"/><circle cx="125" cy="90" r="5" fill="#ffe28b"/><rect x="93" y="100" width="64" height="46" rx="13" fill="#e9f7f5"/><circle cx="112" cy="120" r="6" fill="#215e6b"/><circle cx="138" cy="120" r="6" fill="#215e6b"/><path d="M110 134q15 8 30 0" stroke="#215e6b" stroke-width="4" fill="none" stroke-linecap="round"/>'; const oficina = '<path d="M28 132h194" stroke="#397d70" stroke-width="6" stroke-linecap="round"/><path d="M61 112h31l12-27 19 8-13 34H61z" fill="#dca866" stroke="#397d70" stroke-width="4"/><rect x="99" y="39" width="66" height="48" rx="17" fill="#70b8a6" stroke="#397d70" stroke-width="4"/><rect x="106" y="48" width="52" height="29" rx="10" fill="#294a60"/><circle cx="120" cy="62" r="5" fill="#a4f4df"/><circle cx="144" cy="62" r="5" fill="#a4f4df"/><path d="M132 39V25" stroke="#397d70" stroke-width="5"/><circle cx="132" cy="22" r="6" fill="#e99b61"/><rect x="102" y="87" width="61" height="31" rx="9" fill="#70b8a6" stroke="#397d70" stroke-width="4"/><circle cx="111" cy="124" r="10" fill="#344d62"/><circle cx="155" cy="124" r="10" fill="#344d62"/><path d="m166 94 18-12 13 12m-4-17 5 17-15 2" fill="none" stroke="#e99b61" stroke-width="6" stroke-linecap="round"/>'; const drawings = {farol: farol, circuito: circuito, travessia: luma, robos: robos, oficina: oficina};
   return '<svg class="art-svg" viewBox="0 0 250 160" aria-hidden="true">' + drawings[id] + '</svg>';
 }
 function novosJogosSection(filter = 'todas') {
@@ -456,7 +460,7 @@ function novosJogosSection(filter = 'todas') {
   ];
   const visibleGames = games.filter(game => filter === 'todas' || game.filter === filter);
   if (!visibleGames.length) return '';
-  return `<section class="adventure-section new-games-section" aria-labelledby="new-games-title"><div class="section-heading"><div><h2 id="new-games-title">Brincadeiras com a turma</h2><p>Escolha um desafio e experimente suas ideias!</p></div></div><div class="new-game-grid">${visibleGames.map(game=>`<a class="adventure-card new-game-card" href="novos-jogos/${game.id}.html"><div class="new-game-art new-game-art-${game.id}" aria-hidden="true"><span class="new-game-prop">${game.props[0]}</span><img src="${game.art || 'novos-jogos/' + game.friend + '.svg'}" alt="" width="180" height="210" loading="lazy"><span class="new-game-prop">${game.props[1]}</span></div><div class="card-content"><div class="card-label"><span>${game.series}</span><span>${game.phases} desafios</span></div><h3>${game.name}</h3><p>${game.text}</p><div class="card-cta">${game.label}<span aria-hidden="true">✦</span></div></div></a>`).join('')}</div></section>`;
+  return `<section class="adventure-section new-games-section" aria-labelledby="new-games-title"><div class="section-heading"><div><h2 id="new-games-title">Brincadeiras com a turma</h2><p>Escolha um desafio e experimente suas ideias!</p></div></div><div class="new-game-grid">${visibleGames.map(game=>`<a class="adventure-card new-game-card" href="novos-jogos/${game.id}.html"><div class="new-game-art has-cover" aria-hidden="true"><img class="game-cover" src="${portalGameCover(game.id)}" alt="" loading="lazy"></div><div class="card-content"><div class="card-label"><span>${game.series}</span><span>${game.phases} desafios</span></div><h3>${game.name}</h3><p>${game.text}</p><div class="card-cta">${game.label}<span aria-hidden="true">✦</span></div></div></a>`).join('')}</div></section>`;
 }
 
 function novasAventurasSection() {
@@ -464,9 +468,10 @@ function novasAventurasSection() {
     {id:'farol',titulo:'O Farol das Nuvens',desc:'Salte entre plataformas, encontre estrelas e acenda o farol mágico.',link:'novas-aventuras/farol-das-nuvens/index.html',categoria:'AVENTURA'},
     {id:'circuito',titulo:'O Circuito do Bit',desc:'Empurre as baterias até os terminais e faça o circuito funcionar.',link:'novas-aventuras/circuito-do-bit/index.html',categoria:'LÓGICA'},
     {id:'travessia',titulo:'A Travessia da Luma',desc:'Atravesse ilhas flutuantes e chegue ao jardim com a gatinha cinza.',link:'novas-aventuras/travessia-da-luma/index.html',categoria:'EXPLORAÇÃO'},
-      {id:'robos',titulo:'A Aventura dos Robôs',desc:'Ajude Miau e Tico a descobrir o que bagunçou o painel do Planeta dos Robôs.',link:'novas-aventuras/planeta-dos-robos/index.html',categoria:'LÓGICA E SEGURANÇA'}
+      {id:'robos',titulo:'A Aventura dos Robôs',desc:'Ajude Miau e Tico a descobrir o que bagunçou o painel do Planeta dos Robôs.',link:'novas-aventuras/planeta-dos-robos/index.html',categoria:'LÓGICA E SEGURANÇA'},
+    {id:'oficina',titulo:'Oficina de Robôs',desc:'Monte seu explorador e pilote por três expedições com células de energia, obstáculos e turbo.',link:'oficina-robos/index.html',categoria:'AVENTURA'}
   ];
-  return `<section class="novas-aventuras-section" aria-labelledby="novas-aventuras-title"><div class="section-heading"><div><span class="eyebrow">NOVAS BRINCADEIRAS</span><h2 id="novas-aventuras-title">Mais aventuras para descobrir!</h2><p>Escolha sua aventura e divirta-se!</p></div></div><div class="adventure-grid novas-aventuras-grid">${jogos.map(j=>`<a class="adventure-card nova-aventura-card" href="${j.link}" aria-label="Jogar ${j.titulo}"><div class="adventure-illustration nova-aventura-arte ${j.id}">${novaAventuraArt(j.id)}</div><div class="card-content"><div class="card-label"><span>${j.categoria}</span></div><h3>${j.titulo}</h3><p>${j.desc}</p><div class="card-cta">Jogar agora <span aria-hidden="true">↗</span></div></div></a>`).join('')}</div></section>`;
+  return `<section class="novas-aventuras-section" aria-labelledby="novas-aventuras-title"><div class="section-heading"><div><span class="eyebrow">NOVAS BRINCADEIRAS</span><h2 id="novas-aventuras-title">Mais aventuras para descobrir!</h2><p>Escolha sua aventura e divirta-se!</p></div></div><div class="adventure-grid novas-aventuras-grid">${jogos.map(j=>`<a class="adventure-card nova-aventura-card" href="${j.link}" aria-label="Jogar ${j.titulo}"><div class="adventure-illustration has-cover"><img class="game-cover" src="${portalGameCover(j.id)}" alt="" loading="lazy"></div><div class="card-content"><div class="card-label"><span>${j.categoria}</span></div><h3>${j.titulo}</h3><p>${j.desc}</p><div class="card-cta">Jogar agora <span aria-hidden="true">↗</span></div></div></a>`).join('')}</div></section>`;
 }
 function route() {
   visit++; if ('speechSynthesis' in window) window.speechSynthesis.cancel();
@@ -484,23 +489,17 @@ function route() {
   else if (a && requestedPhase(a.id) > completedPhases(a.id) + 1) phaseGate(a);
   else if (a) ({scratch:scratchGame,python:pythonGame,sql:sqlGame,safety:safetyGame,...awarenessGames,...bonusGames})[a.id](a);
   else { home(); decorateJourneyHome(); }
-  if (hash === 'inicio' || hash === 'aventuras') {
+  if (hash === 'aventuras') {
     main.insertAdjacentHTML('beforeend', novasAventurasSection());
     main.insertAdjacentHTML('beforeend', '<div id="standalone-adventures">' + novosJogosSection() + '</div>');
   }
   const titles = {episodios:'Histórias para assistir',inicio:'O quintal das ideias',turma:'Conheça a turma',aventuras:'Escolha sua aventura',conquistas:'Minhas descobertas',novidades:'As surpresas da Luma'};
-  document.title = (a ? a.title + (phaseCount(a.id) > 1 ? ' · Fase ' + requestedPhase(a.id) : '') : titles[hash] || titles.inicio) + ' · Miau & Bit';
+  document.title = hash === 'inicio' ? 'Miau & Bit: jogos e aventuras grátis para crianças' : (a ? a.title + (phaseCount(a.id) > 1 ? ' · Fase ' + requestedPhase(a.id) : '') : titles[hash] || titles.inicio) + ' · Miau & Bit';
   window.scrollTo({top:0,behavior:'instant'}); main.focus({preventScroll:true}); updateProgress(); bindEpisodeLinks(); maybeCelebrateJourney(); window.dispatchEvent(new Event('miau:pagechange'));
 }
 
-$('#grownups').onclick=()=>$('#grownups-dialog').showModal();
-$('#close-grownups').onclick=()=>$('#grownups-dialog').close();
-$('#grownups-episodes').onclick=()=>$('#grownups-dialog').close();
-$('.close-dialog').onclick=()=>$('#grownups-dialog').close();
-$('#grownups-dialog').addEventListener('click',e=>{if(e.target===$('#grownups-dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
 $('.skip').onclick=e=>{e.preventDefault();main.focus({preventScroll:true});main.scrollIntoView({behavior:'instant'});};
-let progressRefreshPending = false;
-window.addEventListener('miau:progress-imported', () => {
+function refreshPortalProgress() {
   try {
     const savedStars = JSON.parse(localStorage.getItem('miau-bit-stars-v1') || '[]');
     discovered = new Set(savedStars.filter(id => adventures.some(item => item.id === id)));
@@ -509,10 +508,14 @@ window.addEventListener('miau:progress-imported', () => {
     legacyGuardian = legacy >= 2;
     partySeen = Number(localStorage.getItem(PARTY_KEY)) || (legacy ? 1 : 0);
     updateProgress();
-    if ($('#grownups-dialog').open) progressRefreshPending = true; else route();
+    route();
   } catch (_) { toast('As conquistas foram guardadas. Abra o portal novamente para ver a coleção.'); }
-});
-$('#grownups-dialog').addEventListener('close', () => {
-  if (progressRefreshPending) { progressRefreshPending = false; route(); }
-});
+}
+window.addEventListener('miau:progress-imported', refreshPortalProgress);
+window.addEventListener('pageshow', event => { if (event.persisted) refreshPortalProgress(); });
 window.addEventListener('hashchange',route);route();
+
+function portalGameCover(id) {
+  const special = {"oficina": "assets/portal-vivo/oficina-de-robos.webp", "bolhas": "assets/portal-vivo/fabrica-de-bolhas.webp"};
+  return special[id] || 'assets/capas-jogos/' + id + '.webp';
+}
