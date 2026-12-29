@@ -1,0 +1,17 @@
+.install-feature{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 22px;background:#f8eac0;border:2px solid #dfc68d;border-radius:22px;padding:clamp(14px,2vw,24px);box-shadow:0 4px 0 #d8c58e}
+.install-feature-copy{display:flex;align-items:center;gap:14px;min-width:0}
+.install-feature-copy img{width:54px;height:54px;flex:none;border-radius:14px}
+.install-feature h2{font-size:clamp(1.35rem,2.2vw,2rem)}
+.install-feature .portal-kicker{color:#176650}
+.install-feature .portal-button{flex:none}
+.install-feature-help{flex:1 0 100%;font-size:.95rem!important;line-height:1.5;padding-top:10px;border-top:1px solid #d4bd83}
+.install-feature [hidden]{display:none!important}
+.site-footer .footer-credits small,.site-footer>small,.credit-compact,.compact-credit-footer{font-size:.75rem;line-height:1.5;font-weight:500;color:#36595d}
+.site-footer .creator-name{font-size:inherit;font-weight:inherit}
+@media(max-width:600px){
+ .install-feature{gap:12px}
+ .install-feature .portal-button{width:100%;justify-content:center}
+ .site-footer .footer-credits small,.site-footer>small,.credit-compact,.compact-credit-footer{font-size:.75rem;line-height:1.5;font-weight:500}
+}
+.compact-credit-footer{padding:12px 20px;text-align:center}
+.credit-compact{display:inline-block}

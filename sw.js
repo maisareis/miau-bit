@@ -1,7 +1,9 @@
 'use strict';
 const CACHE_PREFIX = 'miau-bit-pwa-';
-const CACHE_NAME = 'miau-bit-pwa-portal-v52-seo-fix5';
+const CACHE_NAME = 'miau-bit-pwa-portal-v53-oficina-mobile1';
 const APP_FILES = [
+  "pwa-capture.js",
+  "portal-install-credit.css",
   "404.html",
   "assets/compartilhar/miau-bit.jpg",
   "assets/portal-vivo/reino-com-turma-600.webp",

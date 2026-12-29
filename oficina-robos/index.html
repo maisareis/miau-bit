@@ -26,8 +26,9 @@
 <body>
 <canvas id="world" aria-label="Cenário tridimensional da Oficina de Robôs"></canvas>
 <div id="ui">
-<nav class="top"><a href="../index.html#aventuras">← Portal Miau &amp; Bit</a><div class="audio-controls"><button id="music" aria-pressed="true">♫ Música ligada</button><button id="sound" aria-pressed="true">🔊 Efeitos</button></div></nav>
+<nav class="top" aria-label="Portal e áudio"><a href="../index.html#inicio" aria-label="Voltar ao portal">← <span class="long-label">Portal Miau &amp; Bit</span><span class="short-label">Portal</span></a><div class="audio-controls"><button id="music" aria-pressed="true" aria-label="Música ligada">♫ Música ligada</button><button id="sound" aria-pressed="true" aria-label="Efeitos sonoros ligados">🔊 Efeitos</button></div></nav>
 <section id="garage" class="garage">
+<div class="garage-content">
   <div class="eyebrow">LABORATÓRIO MIAU &amp; BIT</div>
   <h1>Oficina de Robôs</h1>
   <p class="intro">Monte seu explorador e pilote por uma ilha de máquinas. Recolha energia, salte sobre obstáculos e abra o portal!</p>
@@ -42,13 +43,14 @@
   <select id="mission"><option value="0">1 · Vale das Bobinas</option><option value="1">2 · Fábrica Suspensa</option><option value="2">3 · Núcleo Neon</option></select>
   <p id="missionHelp" class="mission-help"></p>
   <p class="controls-help">No teclado, use ↑ ou W para andar, ← → ou A D para virar, Espaço para pular e Shift para turbo.</p>
+</div>
   <button id="launch" class="launch">🚀 Lançar explorador</button>
 </section>
 <div id="orbit" class="orbit">Arraste o cenário para girar a bancada</div>
 <section id="hud" hidden>
   <div class="hud-card"><small id="levelName"></small><strong id="objective"></strong><span id="energy"></span><span class="bearing"><b id="arrow">↑</b> <span id="distance"></span></span><div class="meter"><i id="charge"></i></div></div>
   <canvas id="radar" width="220" height="220" aria-label="Mapa da expedição"></canvas>
-  <div class="hud-actions"><button id="view">📷 Câmera</button><button id="pause">Ⅱ Pausar</button><button id="backToWorkshop" class="back-workshop">← Voltar à oficina</button></div>
+  <div class="hud-actions"><button id="view" aria-label="Mudar câmera">📷 Câmera</button><button id="pause" aria-label="Pausar expedição">Ⅱ Pausar</button><button id="backToWorkshop" class="back-workshop" aria-label="Voltar à oficina">← <span class="long-label">Voltar à oficina</span><span class="short-label">Oficina</span></button></div>
   <div id="message" role="status"></div>
   <div id="touch" aria-label="Controles de toque">
     <div class="drive-pad">

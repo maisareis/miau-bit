@@ -23,7 +23,7 @@
   }
   const isAppleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-  let installPrompt = null;
+  let installPrompt = window.miauInstallEvent || null;
   let installedHere = false;
   let registration = null;
   let registering = false;
@@ -57,7 +57,7 @@
     if (installButton) installButton.hidden = installed;
     // O cartão da página inicial também some quando já sabemos que o app foi instalado neste aparelho.
     // O botão da janela "Para quem cuida" continua disponível para quem desinstalou e quer instalar de novo.
-    const hideHomeCard = installed || installRemembered();
+    const hideHomeCard = installed;
     document.querySelectorAll('[data-install-app]').forEach(element => {
       element.hidden = element.closest('[data-install-section]') ? hideHomeCard : installed;
     });
@@ -77,29 +77,25 @@
     }
   }
   function installHelpFor(button) {
-    return button.closest('[data-install-section]') ? document.getElementById('home-install-help') : help;
+    return document.getElementById(button.getAttribute('aria-describedby')) || (button.closest('[data-install-section]') ? document.getElementById('home-install-help') : help);
   }
   function showInstallHelp(button) {
     const output = installHelpFor(button) || help;
     if (!output) return;
-    output.textContent = installRemembered()
-      ? 'O Miau & Bit já foi instalado neste aparelho. Procure o ícone na tela inicial ou na lista de aplicativos. Se você o removeu, abra o menu do navegador e procure Instalar aplicativo.'
-      : isAppleMobile
-      ? 'No iPhone ou iPad, abra o menu Compartilhar do navegador e escolha Adicionar à Tela de Início. Se aparecer a opção Abrir como App da Web, mantenha-a ativada.'
-      : 'Abra o menu do navegador e procure Instalar aplicativo ou Adicionar à tela inicial. No computador, procure também o ícone de instalação na barra de endereço. A opção depende do navegador.';
+    output.textContent = isAppleMobile
+      ? 'No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.'
+      : 'Se o navegador não abrir a instalação, toque no menu ⋮ e procure Instalar aplicativo ou Adicionar à tela inicial. Se já instalou, procure Miau & Bit entre seus aplicativos. A opção depende do navegador.';
     output.hidden = false;
     output.focus({preventScroll: true});
   }
-  window.addEventListener('beforeinstallprompt', event => {
-    event.preventDefault();
-    installPrompt = event;
-    // O navegador só oferece a instalação quando o app NÃO está instalado.
-    // Se isso acontece, o app foi desinstalado: esquece a lembrança e mostra o cartão de novo.
-    if (!isStandalone() && !installedHere) forgetInstall();
+  window.addEventListener('miau:install-ready', () => {
+    installPrompt = window.miauInstallEvent || null;
+    if (installPrompt) forgetInstall();
     updateInstalledState();
   });
   window.addEventListener('appinstalled', () => {
     installPrompt = null;
+    window.miauInstallEvent = null;
     installedHere = true;
     updateInstalledState();
     if (help) help.hidden = false;
@@ -112,12 +108,14 @@
     if (!installPrompt) { showInstallHelp(button); return; }
     const prompt = installPrompt;
     installPrompt = null;
+    window.miauInstallEvent = null;
     document.querySelectorAll('[data-install-app]').forEach(element => element.disabled = true);
     try {
       await prompt.prompt();
       const choice = await prompt.userChoice;
       if (choice.outcome === 'accepted') {
         const output = installHelpFor(button) || help;
+        if (!output) return;
         output.hidden = false;
         output.textContent = 'A instalação foi solicitada. Procure Miau & Bit na tela inicial.';
       }

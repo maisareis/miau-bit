@@ -5,7 +5,7 @@
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(145deg,#c8eee4,#e0d8f6);font-family:system-ui,sans-serif;color:#103c46}
 main{width:min(100%,620px);text-align:center;background:#fff9e9;border:2px solid #a9d2c8;border-radius:28px;padding:clamp(24px,6vw,50px);box-shadow:0 5px 0 #a9c9bc}
 .logo{width:min(220px,70%);margin:auto}.logo svg{width:100%;height:auto}h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.1;margin:22px 0 12px}p{line-height:1.6}a{display:inline-block;margin-top:14px;padding:13px 24px;border-radius:999px;background:#087878;color:white;font-weight:800;text-decoration:none}a:focus-visible{outline:3px solid #6848a6;outline-offset:4px}
-</style></head><body><main><div class="logo" aria-label="Miau &amp; Bit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 378 70" role="img" aria-label="Miau e Bit"><defs>
+</style><link rel="stylesheet" href="portal-install-credit.css"></head><body><main><div class="logo" aria-label="Miau &amp; Bit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 378 70" role="img" aria-label="Miau e Bit"><defs>
 <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff397"/><stop offset=".48" stop-color="#ffdd53"/><stop offset="1" stop-color="#f3a52d"/></linearGradient>
 <linearGradient id="mint" x2="0" y2="1"><stop stop-color="#a8fff1"/><stop offset=".46" stop-color="#4cddd3"/><stop offset="1" stop-color="#0d9d9f"/></linearGradient>
 <linearGradient id="cream" x2="0" y2="1"><stop stop-color="#fff9d7"/><stop offset="1" stop-color="#ffd478"/></linearGradient>
@@ -21,4 +21,4 @@ main{width:min(100%,620px);text-align:center;background:#fff9e9;border:2px solid
   const project = here.hostname.endsWith('.github.io') && /^\/miau-bit(?:\/|$)/i.test(here.pathname);
   link.href = new URL((project ? '/miau-bit/' : '/') + 'index.html#inicio', here.origin).href;
 })();
-</script></main></body></html>
+</script></main><footer class="compact-credit-footer">© 2026 Miau &amp; Bit · Criado e desenvolvido por Maísa Araujo</footer></body></html>

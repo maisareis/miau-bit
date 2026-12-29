@@ -471,8 +471,10 @@ function audioLabels(){
  if(!audioGame)return;
  $('sound').textContent=audioGame.fx?'🔊 Efeitos':'🔇 Efeitos';
  $('sound').setAttribute('aria-pressed',String(audioGame.fx));
+ $('sound').setAttribute('aria-label','Efeitos sonoros '+(audioGame.fx?'ligados':'desligados'));
  $('music').textContent=audioGame.music?'♫ Música ligada':'♫ Música desligada';
  $('music').setAttribute('aria-pressed',String(audioGame.music));
+ $('music').setAttribute('aria-label','Música '+(audioGame.music?'ligada':'desligada'));
 }
 $('sound').onclick=()=>{if(audioGame){audioGame.setFx(!audioGame.fx);audioLabels();if(audioGame.fx)beep(720);}};
 $('music').onclick=()=>{if(audioGame){audioGame.setMusic(!audioGame.music);audioLabels();}};
