@@ -1,6 +1,6 @@
 'use strict';
 const CACHE_PREFIX = 'miau-bit-pwa-';
-const CACHE_NAME = 'miau-bit-pwa-portal-v53-para-quem-cuida4';
+const CACHE_NAME = 'miau-bit-pwa-portal-v53-sobre-sem-gratis5';
 const APP_FILES = [
   "pwa-capture.js",
   "portal-install-credit.css",
